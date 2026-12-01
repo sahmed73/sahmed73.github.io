@@ -5,6 +5,10 @@ url: https://sahmed73.github.io
 baseurl: ""
 lang: en
 timezone: America/Los_Angeles
+# Build posts even if their date is a few minutes ahead of the build time. The digest
+# routine sometimes stamps a post a minute or two after it pushes, and without this
+# Jekyll lists the post on /digest/ but never writes its page (404).
+future: true
 
 author: Shihab Ahmed
 email: sahmed73@ucmerced.edu
