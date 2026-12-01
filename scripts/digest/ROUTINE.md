@@ -156,9 +156,17 @@ Communications, Nature, and the Nature Portfolio journals listed there) through
 Crossref, drops papers already covered in `_digest/`, opens the best article pages on
 www.nature.com, and keeps papers whose page links a peer review file. Each candidate
 has a `tier`, a `topic` (`mlip`, `dft` or `md`), `recent` (published in the last 30
-days), and `referee_file` (the PDF link). If it prints a warning that www.nature.com
-could not be reached, the environment's network allowlist is missing `www.nature.com`
-or `static-content.springer.com`: skip the dissection slot and say so in the report.
+days), and `referee_file` (the PDF link).
+
+`referee_file` is `"unreachable"` when the script could not read the article page
+(rate limiting, a bot check, or a page that is not the article). That means unknown,
+not "no file". If no candidate has a PDF link but some are `"unreachable"`, check
+those yourself, in the order listed: open `https://www.nature.com/articles/<id>` with
+WebFetch and look for a "Peer Review File" link under Supplementary information
+(its URL starts with `https://static-content.springer.com/esm/`). Use the first paper
+that has one, as long as it fits the tiers below. Stop after eight pages. Copy the
+script's `page_issues` lines into the report. Skip the slot only when none of those
+pages has a referee file or none can be read, and say which in the report.
 
 ### Choose one paper
 

@@ -23,6 +23,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -201,13 +202,48 @@ REFEREE_LINK = re.compile(
     r'((?:Transparent )?Peer Review File)', re.I)
 
 
+PAGE_ISSUES = []  # why article pages could not be read, for the run report
+
+
+def article_page(url, tries=3):
+    """Fetch a www.nature.com page. Waits and retries on HTTP 429 (rate limiting)."""
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=60) as response:
+                return response.read(), response.geturl()
+        except urllib.error.HTTPError as error:
+            if error.code == 429 and attempt < tries - 1:
+                wait = error.headers.get("Retry-After", "")
+                time.sleep(min(int(wait), 90) if wait.isdigit() else 30 * (attempt + 1))
+                continue
+            return None, f"HTTP {error.code}"
+        except Exception as error:
+            if attempt == tries - 1:
+                return None, str(error)[:80]
+            time.sleep(5 * (attempt + 1))
+    return None, "no response"
+
+
 def referee_file(doi):
-    """Open a Nature Portfolio article page and return the URL of its peer review file, or ''."""
-    data = get(f"https://www.nature.com/articles/{doi.split('/', 1)[1]}", tries=2)
+    """Open a Nature Portfolio article page and return the URL of its peer review file.
+
+    Returns '' only when the real article page was read and has no peer review file.
+    Returns None when the page could not be read or is not the article page (a rate
+    limit, bot check or redirect), because then the file's absence is unknown."""
+    data, where = article_page(f"https://www.nature.com/articles/{doi.split('/', 1)[1]}")
     if not data:
-        return None  # page unreachable: unknown, not "no file"
-    match = REFEREE_LINK.search(data.decode("utf-8", "ignore"))
-    return match.group(1) if match else ""
+        PAGE_ISSUES.append(f"{doi}: {where}")
+        return None
+    text = data.decode("utf-8", "ignore")
+    match = REFEREE_LINK.search(text)
+    if match:
+        return match.group(1)
+    if not re.search(r'<meta[^>]+name="citation_doi"[^>]+content="' + re.escape(doi) + '"', text, re.I):
+        title = re.search(r"<title[^>]*>(.*?)</title>", text, re.I | re.S)
+        PAGE_ISSUES.append(f"{doi}: not the article page (served {where[:80]}, "
+                           f"{len(data)} bytes, title {clean(title.group(1))[:60] if title else 'none'!r})")
+        return None
+    return ""
 
 
 def topic_hits(text, patterns):
@@ -290,11 +326,14 @@ def dissection_candidates(config, today, check_pages=25):
         checked += 1
         url = referee_file(paper["id"][4:])
         paper["referee_file"] = url if url else ("unreachable" if url is None else "none")
-        time.sleep(1)
+        time.sleep(2)
     keep = [p for p in ranked if p["referee_file"].startswith("https://")]
+    # Papers whose page could not be read: the routine checks these itself (ROUTINE.md).
+    keep += [p for p in ranked if p["referee_file"] == "unreachable"][:10]
     keep += [p for p in ranked if p["tier"] == 4][:5]
     return {"recent_since": recent_since, "papers_checked": len(papers), "pages_opened": checked,
             "unreachable": sum(p["referee_file"] == "unreachable" for p in ranked),
+            "page_issues": PAGE_ISSUES[:10],
             "candidates": keep[:20]}
 
 
@@ -314,9 +353,11 @@ def main():
         tiers = ", ".join(f"tier {t}: {sum(p['tier'] == t for p in result['candidates'])}" for t in (1, 2, 3, 4))
         print(f"Checked {result['papers_checked']} papers, opened {result['pages_opened']} article pages "
               f"({result['unreachable']} unreachable). Candidates with a referee file: {tiers}. Wrote {args.out}.")
-        if result["unreachable"] and not any(p["referee_file"].startswith("https://") for p in result["candidates"]):
-            print("warning: www.nature.com could not be reached; check the environment's network allowlist.",
-                  file=sys.stderr)
+        if result["unreachable"]:
+            print(f"warning: {result['unreachable']} article page(s) on www.nature.com could not be read, so their "
+                  "referee files are unknown (listed with referee_file 'unreachable'). First issues:", file=sys.stderr)
+            for issue in result["page_issues"][:5]:
+                print(f"  {issue}", file=sys.stderr)
         return
     days = args.days or config["window_days"]
     per_slot = args.per_slot or config["per_slot"]
