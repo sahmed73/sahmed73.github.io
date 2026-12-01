@@ -7,7 +7,7 @@ from rdkit.Chem import AllChem
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 2048
-ORIGINS = {"https://sahmed73.github.io", "http://127.0.0.1:8766"}
+ORIGINS = {"https://sahmed73.github.io", "https://shihabahmed.com", "http://127.0.0.1:8766"}
 
 
 @app.after_request
