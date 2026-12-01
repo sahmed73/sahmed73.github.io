@@ -16,7 +16,7 @@ import sys
 import urllib.error
 import urllib.request
 
-HOST = "sahmed73.github.io"
+HOST = "shihabahmed.com"
 ENV_FILE = Path.home() / ".config/cloudflare/analytics.env"
 API = "https://api.cloudflare.com/client/v4/graphql"
 # Cloudflare samples multi-day queries heavily, so ask for one day at a time,
