@@ -95,6 +95,23 @@ class CheckTests(unittest.TestCase):
         })
         self.assertEqual(problems, [])
 
+    def test_paper_uses_summary_section_from_dec_4(self):
+        day = "2026-12-04 07:00:00 -0800"
+        longer = summary(date=day).replace(FILLER, FILLER + " " + FILLER)
+        problems, _ = self.run_check({"2026-12-04-a.md": longer})
+        self.assertTrue(any("## Summary" in p for p in problems))
+        problems, _ = self.run_check({"2026-12-04-a.md": longer.replace("## What's new", "## Summary")})
+        self.assertEqual(problems, [])
+        problems, _ = self.run_check({"2026-12-04-a.md": summary(date=day).replace("## What's new", "## Summary")})
+        self.assertTrue(any("between 300 and 550" in p for p in problems))
+
+    def test_agents_and_old_papers_keep_whats_new(self):
+        problems, _ = self.run_check({
+            "2026-12-03-a.md": summary(date="2026-12-03 07:00:00 -0800"),
+            "2026-12-04-b.md": summary(slot="agents", date="2026-12-04 07:00:00 -0800", source="doi:10.1/b"),
+        })
+        self.assertEqual(problems, [])
+
     def test_retired_slot_rejected(self):
         problems, _ = self.run_check({"2026-11-28-a.md": summary(slot="field", date="2026-11-28 07:00:00 -0800")})
         self.assertTrue(any("retired" in p for p in problems))

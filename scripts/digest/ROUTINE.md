@@ -105,12 +105,16 @@ source_url: "https://doi.org/10.1021/acsomega.6c00592"
 - `source_date`: the date the paper appeared online, `YYYY-MM-DD`.
 - Put every text value in double quotes and escape inner double quotes as `\"`.
 
-The body has exactly three sections, in this order:
+The body has exactly three sections, in this order. The first heading depends on
+the slot: `paper` posts open with `## Summary`, `agents` posts with `## What's new`.
 
 ```markdown
-## What's new
+## Summary            (paper slot)   or   ## What's new   (agents slot)
 
 What the authors did and found. Include the key numbers only when the paper states them.
+For a `paper` post this is the longest section: the problem the paper tackles, the
+method and data, the main results, and how they compare with earlier work, in two to
+four short paragraphs.
 
 ## Why it matters
 
@@ -124,8 +128,13 @@ missing comparisons, or limits the authors state.
 
 Writing rules:
 
-- **Length: 200–330 words in the body** (the checker allows 150–350). That is a
-  two-minute read. (Dissections and weekly summaries have their own lengths below.)
+- **Length, `paper` slot: 350–480 words in the body** (the checker allows 300–550),
+  about a three-minute read. Add `reading_time: 3` to its front matter.
+- **Length, `agents` slot: 200–330 words in the body** (the checker allows 150–350),
+  a two-minute read. (Dissections and weekly summaries have their own lengths below.)
+- Read enough of a `paper` post's source to fill the longer summary honestly: the
+  full text when it is open (arXiv, ChemRxiv, open-access journals), otherwise the
+  abstract. Never pad; if only the abstract is available, say so in the caveats.
 - Write for researchers and engineers from neighboring fields. Plain words, short
   paragraphs, no jargon without a brief explanation.
 - The title is your own headline (under 90 characters) that states the finding. Do
@@ -153,20 +162,20 @@ python3 scripts/digest/fetch_candidates.py --dissection --out /tmp/dissection.js
 
 It searches the journals in `referee_journals` in `_data/digest.json` (Nature
 Communications, Nature, and the Nature Portfolio journals listed there) through
-Crossref, drops papers already covered in `_digest/`, opens the best article pages on
-www.nature.com, and keeps papers whose page links a peer review file. Each candidate
-has a `tier`, a `topic` (`mlip`, `dft` or `md`), `recent` (published in the last 30
-days), and `referee_file` (the PDF link).
+Crossref and drops papers already covered in `_digest/`. For the best papers it looks
+up the peer review file first through Europe PMC's open API (www.ebi.ac.uk), which
+lists each article's supplementary files once the article reaches PubMed Central,
+usually a few weeks after publication. It falls back to the article page on
+www.nature.com, which cloud runs usually cannot read. Each candidate has a `tier`, a
+`topic` (`mlip`, `dft` or `md`), `recent` (published in the last 30 days), and
+`referee_file` (the PDF link on static-content.springer.com).
 
-`referee_file` is `"unreachable"` when the script could not read the article page
-(rate limiting, a bot check, or a page that is not the article). That means unknown,
-not "no file". If no candidate has a PDF link but some are `"unreachable"`, check
-those yourself, in the order listed: open `https://www.nature.com/articles/<id>` with
-WebFetch and look for a "Peer Review File" link under Supplementary information
-(its URL starts with `https://static-content.springer.com/esm/`). Use the first paper
-that has one, as long as it fits the tiers below. Stop after eight pages. Copy the
-script's `page_issues` lines into the report. Skip the slot only when none of those
-pages has a referee file or none can be read, and say which in the report.
+`referee_file` is `"unreachable"` when neither source could be read (the article is
+not in Europe PMC yet and www.nature.com showed a bot check). That means unknown, not
+"no file". Pass over those papers and take the best candidate with a PDF link; a
+backlog paper with a confirmed referee file beats a recent one without. Never try to
+get past a bot check, login or cookie redirect. If no candidate has a PDF link, skip
+the slot and copy the script's `page_issues` lines into the report.
 
 ### Choose one paper
 
@@ -194,10 +203,12 @@ DOI.
    `python3 scripts/digest/referee_text.py "<referee_file URL>" --out /tmp/referee.txt`.
    If it exits 2 (no PDF tool), read the PDF with WebFetch instead. Read **all of
    it**: every referee's report in every round, and every author response.
-2. Read the article page (`https://www.nature.com/articles/<id>`) for the abstract,
-   the received and accepted dates, and the full text when it is there. Some new
-   articles are early previews without full text; then say so in the caveats and
-   rely on the abstract and the referee file.
+2. Read the paper for the abstract, the received and accepted dates, and the full
+   text. In cloud runs use Europe PMC, since www.nature.com shows a bot check: find the
+   PMCID with `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:"<doi>"&format=json&resultType=lite`,
+   then read `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`
+   (the dates are in its `<history>` block). If the full text cannot be read, say so in
+   the caveats and rely on the abstract and the referee file.
 3. Count the review rounds: the number of "Version" blocks of referee comments.
 
 ### Write the post

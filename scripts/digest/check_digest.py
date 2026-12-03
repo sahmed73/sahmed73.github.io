@@ -35,8 +35,12 @@ SECTIONS = {
                    "## What convinced the referees, and what nearly sank the paper",
                    "## Lessons for computational-chemistry and MLIP authors", "## Claude's reading", "## Caveats"],
     "weekly": ["## The week in brief", "## Highlights", "## Every post this week"],
+    "paper": ["## Summary", "## Why it matters", "## Caveats"],
 }
-WORDS = {"default": (150, 350), "dissection": (600, 1300), "weekly": (200, 700)}
+WORDS = {"default": (150, 350), "dissection": (600, 1300), "weekly": (200, 700), "paper": (300, 550)}
+# From this date, Paper of the day posts are longer and open with "## Summary"
+# instead of "## What's new". Older paper posts keep the default rules.
+PAPER_SUMMARY_FROM = "2026-12-04"
 TOPICS = {"mlip", "dft", "md", "other"}
 QUOTE_MAX_WORDS, QUOTES_MAX = 25, 8
 QUOTE = re.compile(r'"([^"\n]{2,600})"|“([^”\n]{2,600})”')
@@ -113,11 +117,12 @@ def check_posts(digest_dir, config):
             sources[fields.get("source_id", "").lower()] += 1
         if len(fields.get("description", "")) > 200:
             say("description should be one sentence under 200 characters")
-        low, high = WORDS[kind]
+        rules = "paper" if slot_id == "paper" and day >= PAPER_SUMMARY_FROM else kind
+        low, high = WORDS[rules]
         count = words(body)
         if not low <= count <= high:
             say(f"body has {count} words; keep it between {low} and {high}")
-        for heading in SECTIONS[kind]:
+        for heading in SECTIONS[rules]:
             if not re.search(rf"^{re.escape(heading)}\s*$", body, re.M):
                 say(f"missing section heading: {heading}")
         if re.search(r"^# ", body, re.M):

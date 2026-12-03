@@ -224,12 +224,46 @@ def article_page(url, tries=3):
     return None, "no response"
 
 
-def referee_file(doi):
-    """Open a Nature Portfolio article page and return the URL of its peer review file.
+EUROPE_PMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 
-    Returns '' only when the real article page was read and has no peer review file.
-    Returns None when the page could not be read or is not the article page (a rate
-    limit, bot check or redirect), because then the file's absence is unknown."""
+
+def europe_pmc_referee(doi):
+    """Find the peer review file through Europe PMC's open API (no bot check).
+
+    Nature Portfolio articles reach PubMed Central a few weeks after publication with
+    their supplementary file list. Returns the static-content.springer.com URL of the
+    peer review file, '' when the full text is there without one, or None when the
+    article is not in Europe PMC yet or the API could not be reached."""
+    query = urllib.parse.urlencode({"query": f'DOI:"{doi}"', "format": "json", "resultType": "lite"})
+    data = get(f"{EUROPE_PMC}/search?{query}", tries=2)
+    if not data:
+        PAGE_ISSUES.append(f"{doi}: Europe PMC (www.ebi.ac.uk) could not be reached; check the network allowlist")
+        return None
+    hits = json.loads(data).get("resultList", {}).get("result", [])
+    pmcid = next((h["pmcid"] for h in hits if h.get("pmcid") and h.get("doi", "").lower() == doi.lower()), "")
+    if not pmcid:
+        return None
+    xml = get(f"{EUROPE_PMC}/{pmcid}/fullTextXML", tries=2)
+    if not xml:
+        return None
+    for block in re.findall(r"<supplementary-material\b.*?</supplementary-material>", xml.decode("utf-8", "ignore"), re.S):
+        name = re.search(r'href="([^"/]+_ESM\.pdf)"', block)
+        if name and re.search(r"peer\s+review", clean(block), re.I):
+            return ("https://static-content.springer.com/esm/art%3A" + urllib.parse.quote(doi, safe="")
+                    + "/MediaObjects/" + name.group(1))
+    return ""
+
+
+def referee_file(doi):
+    """Return the URL of a Nature Portfolio article's peer review file.
+
+    Tries Europe PMC first, then the article page on www.nature.com (which cloud runs
+    often cannot read because of its bot check). Returns '' only when a real full text
+    or article page was read and has no peer review file. Returns None when neither
+    could be read, because then the file's absence is unknown."""
+    found = europe_pmc_referee(doi)
+    if found is not None:
+        return found
     data, where = article_page(f"https://www.nature.com/articles/{doi.split('/', 1)[1]}")
     if not data:
         PAGE_ISSUES.append(f"{doi}: {where}")
@@ -250,7 +284,7 @@ def topic_hits(text, patterns):
     return {topic: [t for t, p in pats if p.search(text)] for topic, pats in patterns.items()}
 
 
-def dissection_candidates(config, today, check_pages=25):
+def dissection_candidates(config, today, check_pages=40):
     slot = next(s for s in config["slots"] if s["id"] == "dissection")
     referee = config["referee_journals"]
     patterns = {topic: [(t, term_pattern(t)) for t in terms] for topic, terms in slot["topics"].items()}
