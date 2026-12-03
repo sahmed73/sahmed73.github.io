@@ -98,13 +98,13 @@ class CheckTests(unittest.TestCase):
     def test_paper_is_plain_summary_from_dec_4(self):
         day = "2026-12-04 07:00:00 -0800"
         head = summary(date=day).split("---\n## What's new")[0] + "---\n"
-        plain = head + "\n\n".join([FILLER] * 6) + "\n"
+        plain = head + "\n\n".join([FILLER] * 16) + "\n"
         problems, _ = self.run_check({"2026-12-04-a.md": plain})
         self.assertEqual(problems, [])
         problems, _ = self.run_check({"2026-12-04-a.md": plain.replace("---\nword", "---\n## Summary\nword", 1)})
         self.assertTrue(any("remove every heading" in p for p in problems))
         problems, _ = self.run_check({"2026-12-04-a.md": head + FILLER + "\n"})
-        self.assertTrue(any("between 300 and 550" in p for p in problems))
+        self.assertTrue(any("between 850 and 1300" in p for p in problems))
 
     def test_agents_and_old_papers_keep_whats_new(self):
         problems, _ = self.run_check({

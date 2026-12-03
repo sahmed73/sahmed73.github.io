@@ -107,11 +107,16 @@ source_url: "https://doi.org/10.1021/acsomega.6c00592"
 
 **`paper` slot (from 2026-12-04): the body is one summary and nothing else.** No
 headings at all (not even "Summary"), and no separate "What's new", "Why it matters"
-or "Caveats" parts. Write three to five short paragraphs of plain prose: the problem
-the paper tackles, the method and data, the main results (key numbers only when the
-paper states them), and how they compare with earlier work. Work any essential limit,
-such as preprint status or a summary based on the abstract only, into the prose in
-one short sentence.
+or "Caveats" parts. It is a five-minute read: write six to nine paragraphs of plain
+prose covering the problem the paper tackles and why it is hard, the method and data,
+the main results (key numbers only when the paper states them), how they compare
+with earlier work, and what the authors say the results mean. Work any essential
+limit, such as preprint status, into the prose in one short sentence.
+
+A summary this long needs the full text. For the `paper` slot, choose a paper whose
+full text you can read (arXiv, ChemRxiv and open-access journals usually qualify);
+when only the abstract is available, take the next good candidate. Never stretch an
+abstract to fill the length.
 
 **`agents` slot: the body has exactly three sections, in this order:**
 
@@ -132,13 +137,11 @@ missing comparisons, or limits the authors state.
 
 Writing rules:
 
-- **Length, `paper` slot: 350–480 words in the body** (the checker allows 300–550),
-  about a three-minute read. Add `reading_time: 3` to its front matter.
+- **Length, `paper` slot: 950–1150 words in the body** (the checker allows 850–1300),
+  about a five-minute read. Add `reading_time: 5` to its front matter.
 - **Length, `agents` slot: 200–330 words in the body** (the checker allows 150–350),
   a two-minute read. (Dissections and weekly summaries have their own lengths below.)
-- Read enough of a `paper` post's source to fill the longer summary honestly: the
-  full text when it is open (arXiv, ChemRxiv, open-access journals), otherwise the
-  abstract. Never pad; if only the abstract is available, say so in one sentence.
+- Read the whole paper for a `paper` post (see above). Never pad.
 - Write for researchers and engineers from neighboring fields. Plain words, short
   paragraphs, no jargon without a brief explanation.
 - The title is your own headline (under 90 characters) that states the finding. Do

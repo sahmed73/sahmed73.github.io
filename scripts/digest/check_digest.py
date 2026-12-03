@@ -37,8 +37,8 @@ SECTIONS = {
     "weekly": ["## The week in brief", "## Highlights", "## Every post this week"],
     "paper": [],
 }
-WORDS = {"default": (150, 350), "dissection": (600, 1300), "weekly": (200, 700), "paper": (300, 550)}
-# From this date, Paper of the day posts are one longer summary with no headings.
+WORDS = {"default": (150, 350), "dissection": (600, 1300), "weekly": (200, 700), "paper": (850, 1300)}
+# From this date, Paper of the day posts are one five-minute summary with no headings.
 # Older paper posts keep the default rules.
 PAPER_SUMMARY_FROM = "2026-12-04"
 TOPICS = {"mlip", "dft", "md", "other"}
