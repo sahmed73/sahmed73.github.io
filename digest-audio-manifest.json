@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /digest-audio-manifest.json
+sitemap: false
+---
+{%- assign articles = site.digest | sort: "date" | reverse -%}
+[
+{%- for article in articles -%}
+  {%- assign filename = article.path | split: "/" | last | remove: ".md" -%}
+  {"name": {{ filename | jsonify }}, "url": {{ article.url | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]
