@@ -150,11 +150,9 @@ pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-si
 .digest-slot { color: var(--muted); font-size: .78em; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 .3em; }
 .digest-note, .ai-note { color: var(--muted); font-size: .88em; border-left: 3px solid var(--rule); padding-left: 12px; margin-bottom: 1.8em; }
 .digest-audio { margin: 1.5em 0; padding: 1em; border: 1px solid var(--rule); border-radius: 5px; }
-.digest-audio[hidden] { display: none; }
-.digest-audio button { font: inherit; font-size: .9rem; padding: 6px 12px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); border-radius: 4px; cursor: pointer; }
-.digest-audio button:hover:not(:disabled) { border-color: var(--muted); }
-.digest-audio button:disabled { opacity: .5; cursor: default; }
 .digest-audio p { color: var(--muted); font-size: .9rem; margin: .6em 0 0; }
+.digest-audio p:first-child { margin-top: 0; color: var(--text); }
+.digest-audio audio { display: block; width: 100%; max-width: 420px; }
 .digest-source { margin-top: 2.2em; padding-top: 1em; border-top: 1px solid var(--rule); font-size: .95em; overflow-wrap: anywhere; }
 .digest-source p { margin: 0 0 .2em; }
 .digest-source .label { font-weight: 600; }

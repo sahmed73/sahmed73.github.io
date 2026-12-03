@@ -28,6 +28,13 @@ by AI and published without review; each page says so and links to its source.
 - `digest.md`: the `/digest/` page, grouped by day, with a filter by slot. Feed at
   `/digest/feed.xml`.
 - `_layouts/digest.html`: the post page, with the AI notice and the source box.
+- `.github/workflows/digest-audio.yml`: generates complete Kokoro MP3 recordings on
+  GitHub Actions and uploads them to monthly `digest-audio-YYYY-MM` GitHub Releases.
+  It runs when digest content changes, on demand, and every three hours to retry
+  missing or updated recordings. The website plays the release files directly; no
+  model or recording service runs on the Mac. The first run backfills older posts.
+- `scripts/digest/digest_audio.py`: prepares the spoken article text from Jekyll's
+  rendered pages, detects changed content, and produces and uploads the recordings.
 - `scripts/digest/fetch_candidates.py`: collects and ranks candidates from arXiv,
   ChemRxiv, and journals (through Crossref, with OpenAlex filling missing abstracts).
   With `--dissection` it ranks papers that have a published referee file instead.

@@ -16,12 +16,14 @@ layout: default
   {%- else %}
   <p class="digest-note">An AI picked this paper and wrote this summary, and it was published without human review. Check the original paper before you rely on or cite anything here.</p>
   {%- endif %}
-  <section class="digest-audio" id="listen" aria-label="Listen to this article" hidden>
-    <button type="button" id="digest-listen">Listen to this article</button>
-    <button type="button" id="digest-stop" disabled>Stop</button>
-    <p id="digest-audio-status" role="status" aria-live="polite">AI narration runs on your device. First use downloads a voice model of about 100 MB; slower devices may pause between sections.</p>
+  {%- assign audio_name = page.path | split: '/' | last | remove: '.md' -%}
+  {%- assign audio_month = audio_name | slice: 0, 7 -%}
+  {%- capture audio_url -%}https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io/releases/download/digest-audio-{{ audio_month }}/{{ audio_name }}.mp3{%- endcapture -%}
+  <section class="digest-audio" id="listen" aria-label="Listen to this article">
+    <p><strong>Listen to this article</strong> · AI narration</p>
+    <audio controls preload="none" aria-label="Audio recording of this article" src="{{ audio_url | escape }}"></audio>
+    <p id="digest-audio-status" role="status">Recordings are generated automatically after publication. <a href="{{ audio_url | escape }}">Download MP3</a>.</p>
   </section>
-  <noscript><p>Enable JavaScript to listen to this article.</p></noscript>
   <div class="digest-body">
   {{ content }}
   </div>
@@ -47,4 +49,4 @@ layout: default
   </nav>
   {%- endif %}
 </article>
-<script type="module" src="{{ '/assets/digest-audio.mjs' | relative_url }}"></script>
+<script src="{{ '/assets/digest-recording.js' | relative_url }}" defer></script>
