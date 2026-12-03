@@ -107,11 +107,18 @@ source_url: "https://doi.org/10.1021/acsomega.6c00592"
 
 **`paper` slot (from 2026-12-04): the body is one summary and nothing else.** No
 headings at all (not even "Summary"), and no separate "What's new", "Why it matters"
-or "Caveats" parts. It is a five-minute read: write six to nine paragraphs of plain
-prose covering the problem the paper tackles and why it is hard, the method and data,
-the main results (key numbers only when the paper states them), how they compare
-with earlier work, and what the authors say the results mean. Work any essential
-limit, such as preprint status, into the prose in one short sentence.
+or "Caveats" parts. It is a five-minute read of six to nine paragraphs of plain prose.
+
+- **First paragraph: the whole paper in brief.** Three or four sentences, 50–110
+  words, that a reader could stop after: the problem, the approach, the main result,
+  and why it matters. Do not hold anything back for later.
+- **The remaining paragraphs go into depth, in this order:** the problem and why it
+  is hard; the method and data; the main results (key numbers only when the paper
+  states them); how they compare with earlier work; and what the authors say the
+  results mean. Do not repeat the first paragraph; build on it.
+
+Work any essential limit, such as preprint status, into the prose in one short
+sentence.
 
 A summary this long needs the full text. For the `paper` slot, choose a paper whose
 full text you can read (arXiv, ChemRxiv and open-access journals usually qualify);

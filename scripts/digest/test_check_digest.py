@@ -105,6 +105,9 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(any("remove every heading" in p for p in problems))
         problems, _ = self.run_check({"2026-12-04-a.md": head + FILLER + "\n"})
         self.assertTrue(any("between 850 and 1300" in p for p in problems))
+        merged = head + " ".join([FILLER] * 3) + "\n\n" + "\n\n".join([FILLER] * 13) + "\n"
+        problems, _ = self.run_check({"2026-12-04-a.md": merged})
+        self.assertTrue(any("first paragraph" in p for p in problems))
 
     def test_agents_and_old_papers_keep_whats_new(self):
         problems, _ = self.run_check({

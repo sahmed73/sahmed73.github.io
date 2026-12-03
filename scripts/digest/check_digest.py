@@ -127,6 +127,10 @@ def check_posts(digest_dir, config):
                 say(f"missing section heading: {heading}")
         if rules == "paper" and re.search(r"^#{1,6} ", body, re.M):
             say("paper posts are a single summary: remove every heading")
+        if rules == "paper":
+            first = words(re.split(r"\n\s*\n", body.strip(), maxsplit=1)[0])
+            if not 40 <= first <= 130:
+                say(f"first paragraph has {first} words; make it a 50-110 word overview of the whole paper")
         if re.search(r"^# ", body, re.M):
             say("do not use a level-1 heading in the body; the layout prints the title")
         if "![" in body or "<img" in body:
