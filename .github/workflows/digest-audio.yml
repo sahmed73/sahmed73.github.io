@@ -6,6 +6,7 @@ on:
     paths:
       - '_digest/**'
       - '_layouts/digest.html'
+      - '_config.yml'
       - 'digest-audio-manifest.json'
       - 'scripts/digest/digest_audio.py'
       - '.github/workflows/digest-audio.yml'

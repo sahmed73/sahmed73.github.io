@@ -49,6 +49,7 @@ plugins:
   - jekyll-sitemap
 
 exclude:
+  - vendor
   - Gemfile
   - Gemfile.lock
   - README.md
