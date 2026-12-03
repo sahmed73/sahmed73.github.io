@@ -16,7 +16,15 @@ layout: default
   {%- else %}
   <p class="digest-note">An AI picked this paper and wrote this summary, and it was published without human review. Check the original paper before you rely on or cite anything here.</p>
   {%- endif %}
+  <section class="digest-audio" id="listen" aria-label="Listen to this article" hidden>
+    <button type="button" id="digest-listen">Listen to this article</button>
+    <button type="button" id="digest-stop" disabled>Stop</button>
+    <p id="digest-audio-status" role="status" aria-live="polite">AI narration runs on your device. First use downloads a voice model of about 100 MB; slower devices may pause between sections.</p>
+  </section>
+  <noscript><p>Enable JavaScript to listen to this article.</p></noscript>
+  <div class="digest-body">
   {{ content }}
+  </div>
   {%- if page.source_url %}
   <aside class="digest-source" aria-label="Source paper">
     <p class="label">Source</p>
@@ -39,3 +47,4 @@ layout: default
   </nav>
   {%- endif %}
 </article>
+<script type="module" src="{{ '/assets/digest-audio.mjs' | relative_url }}"></script>
