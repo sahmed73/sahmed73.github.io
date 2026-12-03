@@ -109,10 +109,19 @@ class CheckTests(unittest.TestCase):
         problems, _ = self.run_check({"2026-12-04-a.md": merged})
         self.assertTrue(any("first paragraph" in p for p in problems))
 
-    def test_agents_and_old_papers_keep_whats_new(self):
+    def test_agents_is_plain_summary_from_dec_4(self):
+        day = "2026-12-04 07:00:00 -0800"
+        head = summary(slot="agents", date=day).split("---\n## What's new")[0] + "---\n"
+        problems, _ = self.run_check({"2026-12-04-a.md": head + "\n\n".join([FILLER] * 10) + "\n"})
+        self.assertEqual(problems, [])
+        problems, _ = self.run_check({"2026-12-04-a.md": summary(slot="agents", date=day)})
+        self.assertTrue(any("remove every heading" in p for p in problems))
+        self.assertTrue(any("between 480 and 800" in p for p in problems))
+
+    def test_old_posts_keep_whats_new(self):
         problems, _ = self.run_check({
             "2026-12-03-a.md": summary(date="2026-12-03 07:00:00 -0800"),
-            "2026-12-04-b.md": summary(slot="agents", date="2026-12-04 07:00:00 -0800", source="doi:10.1/b"),
+            "2026-12-03-b.md": summary(slot="agents", date="2026-12-03 07:00:00 -0800", source="doi:10.1/b"),
         })
         self.assertEqual(problems, [])
 

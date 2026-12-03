@@ -36,10 +36,11 @@ SECTIONS = {
                    "## Lessons for computational-chemistry and MLIP authors", "## Claude's reading", "## Caveats"],
     "weekly": ["## The week in brief", "## Highlights", "## Every post this week"],
     "paper": [],
+    "agents": [],
 }
-WORDS = {"default": (150, 350), "dissection": (600, 1300), "weekly": (200, 700), "paper": (850, 1300)}
-# From this date, Paper of the day posts are one five-minute summary with no headings.
-# Older paper posts keep the default rules.
+WORDS = {"default": (150, 350), "dissection": (600, 1300), "weekly": (200, 700), "paper": (850, 1300), "agents": (480, 800)}
+# From this date, paper (five-minute) and agents (three-minute) posts are one summary with no
+# headings, opening with a short overview paragraph. Older posts keep the default rules.
 PAPER_SUMMARY_FROM = "2026-12-04"
 TOPICS = {"mlip", "dft", "md", "other"}
 QUOTE_MAX_WORDS, QUOTES_MAX = 25, 8
@@ -117,7 +118,7 @@ def check_posts(digest_dir, config):
             sources[fields.get("source_id", "").lower()] += 1
         if len(fields.get("description", "")) > 200:
             say("description should be one sentence under 200 characters")
-        rules = "paper" if slot_id == "paper" and day >= PAPER_SUMMARY_FROM else kind
+        rules = slot_id if slot_id in ("paper", "agents") and day >= PAPER_SUMMARY_FROM else kind
         low, high = WORDS[rules]
         count = words(body)
         if not low <= count <= high:
@@ -125,9 +126,9 @@ def check_posts(digest_dir, config):
         for heading in SECTIONS[rules]:
             if not re.search(rf"^{re.escape(heading)}\s*$", body, re.M):
                 say(f"missing section heading: {heading}")
-        if rules == "paper" and re.search(r"^#{1,6} ", body, re.M):
-            say("paper posts are a single summary: remove every heading")
-        if rules == "paper":
+        if rules in ("paper", "agents") and re.search(r"^#{1,6} ", body, re.M):
+            say(f"{rules} posts are a single summary: remove every heading")
+        if rules in ("paper", "agents"):
             first = words(re.split(r"\n\s*\n", body.strip(), maxsplit=1)[0])
             if not 40 <= first <= 130:
                 say(f"first paragraph has {first} words; make it a 50-110 word overview of the whole paper")

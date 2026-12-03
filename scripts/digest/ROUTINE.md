@@ -66,11 +66,12 @@ Rules:
 
 ## 4. Read each chosen paper
 
-Open the paper's page (`https://arxiv.org/abs/...`, the DOI link, or the publisher's
-page) and read the abstract. If the full text is open, read the parts you need
-(results, figures' captions, conclusions, limitations). Write only what the paper
-says. If you could read only the abstract, keep the summary to what the abstract
-supports.
+Read the full text of each chosen paper: for arXiv, the HTML version
+(`https://arxiv.org/html/<id>`) or the PDF (`https://arxiv.org/pdf/<id>`); for ChemRxiv
+and open-access journals, the article page or PDF. Read the introduction, methods,
+results, figure captions, conclusions and stated limitations. Write only what the
+paper says. If the full text cannot be read, go back to step 3 and choose the next
+good candidate for that slot; skip the slot if none has readable full text.
 
 ## 5. Write the posts
 
@@ -105,50 +106,37 @@ source_url: "https://doi.org/10.1021/acsomega.6c00592"
 - `source_date`: the date the paper appeared online, `YYYY-MM-DD`.
 - Put every text value in double quotes and escape inner double quotes as `\"`.
 
-**`paper` slot (from 2026-12-04): the body is one summary and nothing else.** No
-headings at all (not even "Summary"), and no separate "What's new", "Why it matters"
-or "Caveats" parts. It is a five-minute read of six to nine paragraphs of plain prose.
+**`paper` and `agents` slots (from 2026-12-04): the body is one summary and nothing
+else.** No headings at all (not even "Summary"), and no separate "What's new", "Why it
+matters" or "Caveats" parts. Plain prose only:
+
+- `paper`: a five-minute read, six to nine paragraphs.
+- `agents`: a three-minute read, four to six paragraphs.
 
 - **First paragraph: the whole paper in brief.** Three or four sentences, 50–110
   words, that a reader could stop after: the problem, the approach, the main result,
   and why it matters. Do not hold anything back for later.
 - **The remaining paragraphs go into depth, in this order:** the problem and why it
-  is hard; the method and data; the main results (key numbers only when the paper
-  states them); how they compare with earlier work; and what the authors say the
-  results mean. Do not repeat the first paragraph; build on it.
+  is hard; the method and data (for `agents`, how the agent or system works and what
+  tools it drives); the main results (key numbers only when the paper states them);
+  how they compare with earlier work; and what the authors say the results mean. Do
+  not repeat the first paragraph; build on it. In `agents` posts keep each part short.
 
 Work any essential limit, such as preprint status, into the prose in one short
 sentence.
 
-A summary this long needs the full text. For the `paper` slot, choose a paper whose
-full text you can read (arXiv, ChemRxiv and open-access journals usually qualify);
-when only the abstract is available, take the next good candidate. Never stretch an
-abstract to fill the length.
-
-**`agents` slot: the body has exactly three sections, in this order:**
-
-```markdown
-## What's new
-
-What the authors did and found. Include the key numbers only when the paper states them.
-
-## Why it matters
-
-Why researchers in this slot's area should care: what it enables, changes, or tests.
-
-## Caveats
-
-The limits: preprint status, simulation-only results, small or narrow datasets,
-missing comparisons, or limits the authors state.
-```
+Summaries this long need the full text. Choose a paper whose full text you can read
+(arXiv, ChemRxiv and open-access journals usually qualify); when only the abstract is
+available, take the next good candidate. Never stretch an abstract to fill the length.
 
 Writing rules:
 
 - **Length, `paper` slot: 950–1150 words in the body** (the checker allows 850–1300),
   about a five-minute read. Add `reading_time: 5` to its front matter.
-- **Length, `agents` slot: 200–330 words in the body** (the checker allows 150–350),
-  a two-minute read. (Dissections and weekly summaries have their own lengths below.)
-- Read the whole paper for a `paper` post (see above). Never pad.
+- **Length, `agents` slot: 550–700 words in the body** (the checker allows 480–800),
+  about a three-minute read. Add `reading_time: 3` to its front matter.
+  (Dissections and weekly summaries have their own lengths below.)
+- Read the whole paper for both slots (see above). Never pad.
 - Write for researchers and engineers from neighboring fields. Plain words, short
   paragraphs, no jargon without a brief explanation.
 - The title is your own headline (under 90 characters) that states the finding. Do
@@ -160,7 +148,7 @@ Writing rules:
   than copy; quote at most a short phrase, in quotation marks, when wording matters.
 - Do not write in the first person, and do not claim opinions, plans, or work of the
   site owner.
-- No images, no level-1 headings (and no headings at all in `paper` posts), and no references section (the layout prints the
+- No images, no level-1 headings (and no headings at all in `paper` and `agents` posts), and no references section (the layout prints the
   source).
 
 ## 5b. Paper dissection
