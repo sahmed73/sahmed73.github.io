@@ -35,11 +35,11 @@ SECTIONS = {
                    "## What convinced the referees, and what nearly sank the paper",
                    "## Lessons for computational-chemistry and MLIP authors", "## Claude's reading", "## Caveats"],
     "weekly": ["## The week in brief", "## Highlights", "## Every post this week"],
-    "paper": ["## Summary", "## Why it matters", "## Caveats"],
+    "paper": [],
 }
 WORDS = {"default": (150, 350), "dissection": (600, 1300), "weekly": (200, 700), "paper": (300, 550)}
-# From this date, Paper of the day posts are longer and open with "## Summary"
-# instead of "## What's new". Older paper posts keep the default rules.
+# From this date, Paper of the day posts are one longer summary with no headings.
+# Older paper posts keep the default rules.
 PAPER_SUMMARY_FROM = "2026-12-04"
 TOPICS = {"mlip", "dft", "md", "other"}
 QUOTE_MAX_WORDS, QUOTES_MAX = 25, 8
@@ -125,6 +125,8 @@ def check_posts(digest_dir, config):
         for heading in SECTIONS[rules]:
             if not re.search(rf"^{re.escape(heading)}\s*$", body, re.M):
                 say(f"missing section heading: {heading}")
+        if rules == "paper" and re.search(r"^#{1,6} ", body, re.M):
+            say("paper posts are a single summary: remove every heading")
         if re.search(r"^# ", body, re.M):
             say("do not use a level-1 heading in the body; the layout prints the title")
         if "![" in body or "<img" in body:

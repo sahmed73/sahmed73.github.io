@@ -95,14 +95,15 @@ class CheckTests(unittest.TestCase):
         })
         self.assertEqual(problems, [])
 
-    def test_paper_uses_summary_section_from_dec_4(self):
+    def test_paper_is_plain_summary_from_dec_4(self):
         day = "2026-12-04 07:00:00 -0800"
-        longer = summary(date=day).replace(FILLER, FILLER + " " + FILLER)
-        problems, _ = self.run_check({"2026-12-04-a.md": longer})
-        self.assertTrue(any("## Summary" in p for p in problems))
-        problems, _ = self.run_check({"2026-12-04-a.md": longer.replace("## What's new", "## Summary")})
+        head = summary(date=day).split("---\n## What's new")[0] + "---\n"
+        plain = head + "\n\n".join([FILLER] * 6) + "\n"
+        problems, _ = self.run_check({"2026-12-04-a.md": plain})
         self.assertEqual(problems, [])
-        problems, _ = self.run_check({"2026-12-04-a.md": summary(date=day).replace("## What's new", "## Summary")})
+        problems, _ = self.run_check({"2026-12-04-a.md": plain.replace("---\nword", "---\n## Summary\nword", 1)})
+        self.assertTrue(any("remove every heading" in p for p in problems))
+        problems, _ = self.run_check({"2026-12-04-a.md": head + FILLER + "\n"})
         self.assertTrue(any("between 300 and 550" in p for p in problems))
 
     def test_agents_and_old_papers_keep_whats_new(self):

@@ -105,16 +105,20 @@ source_url: "https://doi.org/10.1021/acsomega.6c00592"
 - `source_date`: the date the paper appeared online, `YYYY-MM-DD`.
 - Put every text value in double quotes and escape inner double quotes as `\"`.
 
-The body has exactly three sections, in this order. The first heading depends on
-the slot: `paper` posts open with `## Summary`, `agents` posts with `## What's new`.
+**`paper` slot (from 2026-12-04): the body is one summary and nothing else.** No
+headings at all (not even "Summary"), and no separate "What's new", "Why it matters"
+or "Caveats" parts. Write three to five short paragraphs of plain prose: the problem
+the paper tackles, the method and data, the main results (key numbers only when the
+paper states them), and how they compare with earlier work. Work any essential limit,
+such as preprint status or a summary based on the abstract only, into the prose in
+one short sentence.
+
+**`agents` slot: the body has exactly three sections, in this order:**
 
 ```markdown
-## Summary            (paper slot)   or   ## What's new   (agents slot)
+## What's new
 
 What the authors did and found. Include the key numbers only when the paper states them.
-For a `paper` post this is the longest section: the problem the paper tackles, the
-method and data, the main results, and how they compare with earlier work, in two to
-four short paragraphs.
 
 ## Why it matters
 
@@ -134,7 +138,7 @@ Writing rules:
   a two-minute read. (Dissections and weekly summaries have their own lengths below.)
 - Read enough of a `paper` post's source to fill the longer summary honestly: the
   full text when it is open (arXiv, ChemRxiv, open-access journals), otherwise the
-  abstract. Never pad; if only the abstract is available, say so in the caveats.
+  abstract. Never pad; if only the abstract is available, say so in one sentence.
 - Write for researchers and engineers from neighboring fields. Plain words, short
   paragraphs, no jargon without a brief explanation.
 - The title is your own headline (under 90 characters) that states the finding. Do
@@ -146,7 +150,7 @@ Writing rules:
   than copy; quote at most a short phrase, in quotation marks, when wording matters.
 - Do not write in the first person, and do not claim opinions, plans, or work of the
   site owner.
-- No images, no level-1 headings, and no references section (the layout prints the
+- No images, no level-1 headings (and no headings at all in `paper` posts), and no references section (the layout prints the
   source).
 
 ## 5b. Paper dissection
