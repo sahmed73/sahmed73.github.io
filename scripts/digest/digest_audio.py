@@ -116,6 +116,7 @@ def record(args):
     # Models and audio exist only in the GitHub Actions runner's temporary directory.
     from kokoro_onnx import Kokoro
     import soundfile as sf
+    import imageio_ffmpeg
 
     article = json.loads(Path(args.plan).read_text(encoding="utf-8"))[args.index]
     model = Path(args.model_dir)
@@ -128,7 +129,7 @@ def record(args):
         wav = Path(directory) / "recording.wav"
         mp3 = Path(directory) / (article["name"] + ".mp3")
         sf.write(wav, samples, sample_rate)
-        run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav), "-codec:a", "libmp3lame", "-b:a", "96k", str(mp3))
+        run(imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav), "-codec:a", "libmp3lame", "-b:a", "96k", str(mp3))
         if mp3.stat().st_size < 1000:
             raise RuntimeError("Generated audio file is empty")
         run("gh", "release", "upload", article["tag"], str(mp3) + "#" + article["version"], "--clobber")

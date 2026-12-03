@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: digest-audio
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   plan:
@@ -74,9 +74,7 @@ jobs:
           name: digest-audio-plan
           path: ${{ runner.temp }}
       - name: Install the speech engine
-        run: |
-          python -m pip install 'kokoro-onnx==0.6.1' 'soundfile==0.13.1'
-          command -v ffmpeg
+        run: python -m pip install 'kokoro-onnx==0.6.1' 'soundfile==0.13.1' 'imageio-ffmpeg==0.6.0'
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/kokoro-model
