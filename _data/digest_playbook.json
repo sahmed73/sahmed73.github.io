@@ -1,5 +1,55 @@
 {
   "_about": "Referee playbook for /digest/playbook/: what referees ask of computational-chemistry and MLIP papers, drawn from Paper dissection posts. A lesson is listed only when at least two different dissection posts support it; 'evidence' holds their file names without .md. Lessons are never deleted: set status to 'retired' with a retired_reason. Every addition or change gets a dated entry in 'changes'. Checked by scripts/digest/check_digest.py.",
-  "lessons": [],
-  "changes": []
+  "lessons": [
+    {
+      "id": "fair-like-for-like-baselines",
+      "text": "Compare against baselines and timings under matching conditions: the same data splits, hardware and workflow steps. Referees in both reviews objected to comparisons that favored the new method.",
+      "added": "2026-12-04",
+      "updated": "2026-12-04",
+      "status": "active",
+      "evidence": [
+        "2026-11-26-simpoly-polymer-mlff-referees",
+        "2026-12-04-deepest-os-transition-state-referees"
+      ]
+    },
+    {
+      "id": "state-novelty-precisely",
+      "text": "Say exactly what is new relative to the closest earlier models and check recent preprints and papers before making priority or novelty claims. Referees in both reviews asked for this, and one found a misstated prior result.",
+      "added": "2026-12-04",
+      "updated": "2026-12-04",
+      "status": "active",
+      "evidence": [
+        "2026-11-26-simpoly-polymer-mlff-referees",
+        "2026-12-04-deepest-os-transition-state-referees"
+      ]
+    },
+    {
+      "id": "durable-code-and-data",
+      "text": "Make code and data reachable and durable at submission: working links, documentation and a permanent deposit rather than only a personal repository.",
+      "added": "2026-12-04",
+      "updated": "2026-12-04",
+      "status": "active",
+      "evidence": [
+        "2026-11-26-simpoly-polymer-mlff-referees",
+        "2026-12-04-deepest-os-transition-state-referees"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-04",
+      "lesson": "fair-like-for-like-baselines",
+      "change": "Added: supported by two dissections."
+    },
+    {
+      "date": "2026-12-04",
+      "lesson": "state-novelty-precisely",
+      "change": "Added: supported by two dissections."
+    },
+    {
+      "date": "2026-12-04",
+      "lesson": "durable-code-and-data",
+      "change": "Added: supported by two dissections."
+    }
+  ]
 }
