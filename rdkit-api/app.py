@@ -8,6 +8,7 @@ from rdkit.Chem import AllChem
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 2048
 ORIGINS = {"https://sahmed73.github.io", "https://shihabahmed.com", "http://127.0.0.1:8766"}
+FORCE_FIELDS = ("auto", "mmff94", "mmff94s", "uff", "none")
 
 
 @app.after_request
@@ -24,7 +25,7 @@ def allow_viewer(response):
 
 @app.get("/health")
 def health():
-    return jsonify(ok=True)
+    return jsonify(ok=True, force_fields=FORCE_FIELDS)
 
 
 @app.route("/api/smiles-3d", methods=["POST", "OPTIONS"])
@@ -35,8 +36,11 @@ def smiles_to_3d():
         return jsonify(error="Send JSON with a SMILES string."), 415
     body = request.get_json(silent=True)
     smiles = body.get("smiles") if isinstance(body, dict) else None
+    force_field = body.get("force_field", "auto") if isinstance(body, dict) else None
     if not isinstance(smiles, str) or not 0 < len(smiles) <= 500:
         return jsonify(error="Enter a SMILES string of 1–500 characters."), 422
+    if not isinstance(force_field, str) or force_field not in FORCE_FIELDS:
+        return jsonify(error="Choose a supported force field."), 422
 
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
@@ -45,6 +49,14 @@ def smiles_to_3d():
     if mol.GetNumAtoms() > 150:
         return jsonify(error="RDKit supports up to 150 atoms per SMILES here."), 422
 
+    mmff = force_field in ("auto", "mmff94", "mmff94s") and AllChem.MMFFHasAllMoleculeParams(mol)
+    uff = force_field == "uff" or (force_field == "auto" and not mmff)
+    uff = uff and AllChem.UFFHasAllMoleculeParams(mol)
+    if force_field in ("mmff94", "mmff94s") and not mmff:
+        return jsonify(error="MMFF94 parameters are not available for all atoms in this molecule. Try UFF or no optimization."), 422
+    if force_field == "uff" and not uff:
+        return jsonify(error="UFF parameters are not available for all atoms in this molecule. Try MMFF94 or no optimization."), 422
+
     params = AllChem.ETKDGv3()
     params.randomSeed = 61453
     params.maxIterations = 200
@@ -52,10 +64,18 @@ def smiles_to_3d():
         return jsonify(error="RDKit could not generate a 3D conformer."), 422
 
     method = "ETKDGv3"
-    if AllChem.MMFFHasAllMoleculeParams(mol):
-        status = AllChem.MMFFOptimizeMolecule(mol, maxIters=500)
-        method += " + MMFF94" + (" (iteration limit)" if status else "")
-    elif AllChem.UFFHasAllMoleculeParams(mol):
+    selected = ("mmff94" if mmff else "uff" if uff else "none") if force_field == "auto" else force_field
+    if selected in ("mmff94", "mmff94s"):
+        variant = "MMFF94s" if selected == "mmff94s" else "MMFF94"
+        status = AllChem.MMFFOptimizeMolecule(mol, mmffVariant=variant, maxIters=500)
+        if status < 0:
+            return jsonify(error=f"{variant} optimization failed."), 422
+        method += " + " + variant + (" (iteration limit)" if status else "")
+    elif selected == "uff":
         status = AllChem.UFFOptimizeMolecule(mol, maxIters=500)
+        if status < 0:
+            return jsonify(error="UFF optimization failed."), 422
         method += " + UFF" + (" (iteration limit)" if status else "")
+    else:
+        method += " (no force-field optimization)"
     return jsonify(sdf=Chem.MolToMolBlock(mol) + "\n$$$$\n", method=method)

@@ -1,4 +1,5 @@
 from rdkit import Chem
+from unittest.mock import patch
 
 from app import app
 
@@ -12,6 +13,19 @@ assert response.headers["Access-Control-Allow-Origin"] == origin["Origin"]
 mol = Chem.MolFromMolBlock(response.json["sdf"], removeHs=False)
 assert mol is not None and mol.GetNumAtoms() == 9 and mol.GetConformer().Is3D()
 assert "MMFF94" in response.json["method"]
+
+for field, expected in (("auto", "MMFF94"), ("mmff94", "MMFF94"), ("mmff94s", "MMFF94s"), ("uff", "UFF"), ("none", "no force-field optimization")):
+    response = client.post("/api/smiles-3d", json={"smiles": "CCO", "force_field": field})
+    assert response.status_code == 200, response.json
+    assert expected in response.json["method"]
+    assert Chem.MolFromMolBlock(response.json["sdf"], removeHs=False).GetConformer().Is3D()
+
+with patch("app.AllChem.MMFFOptimizeMolecule", side_effect=AssertionError("unexpected optimization")), patch("app.AllChem.UFFOptimizeMolecule", side_effect=AssertionError("unexpected optimization")):
+    assert client.post("/api/smiles-3d", json={"smiles": "CCO", "force_field": "none"}).status_code == 200
+assert client.post("/api/smiles-3d", json={"smiles": "[B]", "force_field": "mmff94"}).status_code == 422
+assert client.post("/api/smiles-3d", json={"smiles": "[Zn+2]", "force_field": "uff"}).status_code == 422
+assert client.post("/api/smiles-3d", json={"smiles": "CCO", "force_field": "unknown"}).status_code == 422
+assert "none" in client.get("/health").json["force_fields"]
 
 assert client.options("/api/smiles-3d", headers=origin).status_code == 204
 assert client.post("/api/smiles-3d", json={"smiles": "not a smiles"}).status_code == 422
