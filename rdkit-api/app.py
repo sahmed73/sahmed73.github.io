@@ -1,14 +1,16 @@
-"""RDKit conformer endpoint for the molecule viewer."""
+"""RDKit endpoints for the molecule viewer: 3D conformers and 2D structure drawings."""
 
 from flask import Flask, jsonify, request
 from rdkit import Chem
-from rdkit.Chem import AllChem
+from rdkit.Chem import AllChem, rdDepictor, rdMolDescriptors
+from rdkit.Chem.Draw import rdMolDraw2D
 
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 2048
 ORIGINS = {"https://sahmed73.github.io", "https://shihabahmed.com", "http://127.0.0.1:8766"}
 FORCE_FIELDS = ("auto", "mmff94", "mmff94s", "uff", "none")
+rdDepictor.SetPreferCoordGen(True)
 
 
 @app.after_request
@@ -16,7 +18,7 @@ def allow_viewer(response):
     origin = request.headers.get("Origin")
     if origin in ORIGINS:
         response.headers["Access-Control-Allow-Origin"] = origin
-        response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type"
         response.headers["Vary"] = "Origin"
     response.headers["Cache-Control"] = "no-store"
@@ -79,3 +81,33 @@ def smiles_to_3d():
     else:
         method += " (no force-field optimization)"
     return jsonify(sdf=Chem.MolToMolBlock(mol) + "\n$$$$\n", method=method)
+
+
+@app.route("/api/smiles-2d", methods=["POST", "OPTIONS"])
+def smiles_to_2d():
+    """Return an RDKit 2D structure drawing (SVG) and its 2D coordinates (MOL block)."""
+    if request.method == "OPTIONS":
+        return "", 204
+    if not request.is_json:
+        return jsonify(error="Send JSON with a SMILES string."), 415
+    body = request.get_json(silent=True)
+    smiles = body.get("smiles") if isinstance(body, dict) else None
+    if not isinstance(smiles, str) or not 0 < len(smiles) <= 500:
+        return jsonify(error="Enter a SMILES string of 1–500 characters."), 422
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return jsonify(error="RDKit could not parse this SMILES."), 422
+    if mol.GetNumAtoms() > 150:
+        return jsonify(error="RDKit supports up to 150 heavy atoms per SMILES here."), 422
+    rdDepictor.Compute2DCoords(mol)
+    drawer = rdMolDraw2D.MolDraw2DSVG(800, 600)
+    options = drawer.drawOptions()
+    options.clearBackground = False
+    options.addStereoAnnotation = True
+    options.bondLineWidth = 2
+    options.padding = 0.08
+    rdMolDraw2D.PrepareAndDrawMolecule(drawer, mol)
+    drawer.FinishDrawing()
+    svg = drawer.GetDrawingText().replace("<?xml version='1.0' encoding='iso-8859-1'?>\n", "")
+    return jsonify(svg=svg, molblock=Chem.MolToMolBlock(mol), width=800, height=600,
+                   formula=rdMolDescriptors.CalcMolFormula(mol))

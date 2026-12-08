@@ -33,4 +33,15 @@ assert client.post("/api/smiles-3d", json={"smiles": "C" * 100}).status_code == 
 assert client.post("/api/smiles-3d", json={"smiles": "C" * 501}).status_code == 422
 assert client.post("/api/smiles-3d", data="x" * 2049, content_type="application/json").status_code == 413
 assert "Access-Control-Allow-Origin" not in client.post("/api/smiles-3d", json={"smiles": "CCO"}, headers={"Origin": "https://example.com"}).headers
+response = client.post("/api/smiles-2d", json={"smiles": "c1ccccc1O"}, headers=origin)
+assert response.status_code == 200, response.json
+assert response.headers["Access-Control-Allow-Origin"] == origin["Origin"]
+assert response.json["svg"].lstrip().startswith("<svg") and "<script" not in response.json["svg"]
+assert response.json["formula"] == "C6H6O"
+assert not Chem.MolFromMolBlock(response.json["molblock"]).GetConformer().Is3D()
+assert client.post("/api/smiles-2d", json={"smiles": "not a smiles"}).status_code == 422
+assert client.post("/api/smiles-2d", json={"smiles": ""}).status_code == 422
+assert client.post("/api/smiles-2d", data="CCO", content_type="text/plain").status_code == 415
+assert client.options("/api/smiles-2d", headers=origin).status_code == 204
+assert client.get("/health", headers=origin).headers["Access-Control-Allow-Origin"] == origin["Origin"]
 print("RDKit API checks passed")
