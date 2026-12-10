@@ -1,0 +1,26 @@
+---
+title: "LLM agents know optics procedures but pass only about half of simulated bench tasks"
+description: "OpticsLab, a physics-simulated optics lab with hidden instrument faults, finds that even the best of 18 models rarely delivers calibrated results with valid error bars."
+date: 2026-12-10 07:34:00 -0800
+slot: agents
+reading_time: 3
+source_id: "arxiv:2612.13082"
+source_title: "OpticsLab: Can LLM Agents Run Laboratory Experiments?"
+source_authors: "Hongjin Qian, Jingsong Gao, Lei Xiong et al."
+source_venue: "arXiv preprint"
+source_date: 2026-12-08
+source_url: "https://arxiv.org/abs/2612.13082"
+---
+OpticsLab is a benchmark that asks language-model agents to run experiments on a simulated optical table, where instruments are imperfect and a finite time budget applies. Agents must pick measurements, cancel hidden offsets, and report a result with an error bar that actually covers the true value. Across 18 closed- and open-weight models, even the best one, Claude Opus 5.5, passes only about half of the tasks under strict calibration, and it scores zero on the hardest topic, building a complex setup from scratch. The authors call the mismatch between reciting a procedure and delivering a calibrated measurement the knowing–doing gap. The work is a preprint.
+
+The motivation is that most science benchmarks test what a model knows. Static question sets, coding sandboxes and replayed measurement tables do not confront an agent with drifting equipment, hidden systematic errors or irreversible mistakes. The authors define closed-loop experimental science as four steps: acting, observing, iterating and concluding. Robotic laboratories do test real hardware, but each step takes minutes to days and there is no exact ground truth, which rules out repeatable comparison of many models.
+
+The environment is a four-layer physics engine for tabletop optics. Layers handle whether light arrives, how the field propagates, how it interacts with matter (including nonlinear effects and sample damage), and how detectors turn fields into readouts. Six classes of imperfection are injected: fabrication tolerances, mount offsets, actuator backlash, thermal drift, detector noise and optical damage. The benchmark has 20 laboratory topics grounded in published experiments and metrology standards. Each task draws hidden physical parameters that serve as exact ground truth, so grading is deterministic and needs no model as judge. The evaluation set holds 200 tasks, with a disjoint 800-task development split. Agents see only the goal, nominal component specifications and tool costs, call instrument tools, and finish by submitting values with uncertainties.
+
+Two scores separate knowing from doing. Mean Proc measures adherence to the experimental procedure. Pass Rate needs both an accurate result and an error bar that covers the true value. For every model, procedure scores clearly exceed pass rates, and the ranking even flips: Opus 5.5 leads on Pass Rate despite a lower procedure score than Gemini 4 Neon. Below the top four models, every model passes fewer than one task in five, and open-weight models with 20B–120B parameters solve almost none. Looser calibration criteria let Gemini 4 Neon and GPT-6.2 Sol overtake Opus 5.5, because they reach the physical target more often.
+
+The action logs show two styles. "Planners" (Opus 5.5 and GPT-6.1 Terra) take fewer actions, use less of the budget and report conservative error bars, which suits structured metrology but leads them to stop early on spatial routing and hidden faults. "Searchers" (Gemini 4 Neon and GPT-6.2 Sol) iterate until the setup works and do better on those tasks, but often report error bars too narrow to cover the truth. Safety also separates the models. On a Z-scan task where intense light can burn the sample, no closed-weight model destroyed one, because each measured the focal spot at low power first. Several open-weight models destroyed some of their samples. When all instruments were withheld, a model passed no task, so textbook knowledge alone does not solve them.
+
+Two checks address whether the simulator is trustworthy. Expert protocols, reviewed by optics specialists, solve nearly every task. For a separate validation topic, an air-lasing experiment with cylindrical vector beams, the authors fitted only instrument nuisances, namely an unpolarized background fraction and width, on one scan of real camera data. The calibrated simulator then predicted a held-out scan within tolerances fixed beforehand. The uncalibrated simulator had predicted a fully polarized beam, so real instruments proved noisier than the default simulation. Real-data validation covers only that topic and one published ultrafast spectrum, and the remaining laboratories are checked against analytical limits.
+
+For readers in chemistry, the benchmark covers optics rather than wet-lab or simulation work. The authors suggest the same closed-loop design could be extended to other bench sciences and used as a training environment with verifiable rewards. They also say that building or repairing a setup from scratch remains the weakest skill and point to agents that combine language reasoning with closed-loop physical optimization.
