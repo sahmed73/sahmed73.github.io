@@ -1,0 +1,26 @@
+---
+title: "CASCADE agents learn tools on the fly and reach 94.5% on a chemistry benchmark"
+description: "A self-evolving agent that searches the web, reflects on failures and stores reusable skills beats Codex and OpenClaw on a 116-task materials and chemistry benchmark."
+date: 2026-12-17 07:13:31 -0800
+slot: agents
+reading_time: 3
+source_id: "doi:10.1038/s42256-026-01350-5"
+source_title: "Cumulative agentic skill creation through autonomous development and evolution"
+source_authors: "Xu Huang, Junwu Chen, Yuxing Fei et al."
+source_venue: "Nature Machine Intelligence"
+source_date: 2026-12-16
+source_url: "https://doi.org/10.1038/s42256-026-01350-5"
+---
+CASCADE is a multi-agent framework in which a language model learns to use unfamiliar scientific software while it works, then saves what it learned as reusable skills. On SciSkillBench, a new benchmark of 116 materials-science and chemistry tasks, its main solver reaches a 94.5% success rate with GPT-5, against 85.3% for Codex and 82.8% for OpenClaw on the same model. With memory switched on, a small model that reads skills saved by GPT-5 rises from 72.8% to 96.6%. The authors also show it driving an autonomous laboratory and reproducing a published battery calculation, though these are single demonstrations.
+
+The starting point is a limit of the common "LLM plus tool use" design. Agents usually rely on tools and prompts that experts wrote in advance, or on early forms of tool generation that stay close to Python's built-in libraries. Research work needs databases, simulation packages and instruments that were not anticipated, and some are new enough to be missing from a model's training data. The authors argue for "LLM plus skill acquisition": the agent masters a tool, then keeps the know-how.
+
+An Orchestrator agent talks to scientists through a web interface and keeps session history plus a consolidated memory in vector and graph databases. For each request it recalls relevant skills and picks one of two paths. SimpleSolver writes code, handles dependencies and runs it, and escalates to DeepSolver on errors. DeepSolver handles hard tasks in four steps: a Solution Researcher searches the web and extracts code examples from URLs; a Code Agent installs dependencies and runs the code; if that fails, three Debug Agents try different strategies at the same time; and an Output Processor picks the best result. The two "meta-skills" are continuous learning (web search, code extraction, memory) and self-reflection (code introspection, runtime probing, knowledge-graph exploration, local package inspection). The predefined tools are domain-agnostic, with no chemistry-specific components.
+
+SciSkillBench has 76 data-oriented tasks (retrieval, analysis, management, processing) and 40 computation-oriented ones (32 simulations and 8 on specialized models and toolkits). Half are level 0, where a user names key functions, and half are level 1, where only a high-level goal is given. Each system ran three times per question with memory disabled, so the score reflects tasks met for the first time. A plain LLM without any self-evolution scored at most 36% overall. DeepSolver improved on a search-and-debug baseline by 18.0% on average and beat Codex, OpenClaw and Claude Code by about 8% to 13% at matched backbones, with the gap widening on harder questions. Self-reflection alone usually outperformed the usual search-plus-debug combination.
+
+Memory results were the most striking. When GPT-5 accumulated its own skills across repetitions, its per-repetition success rose from 95.7% to 100.0%, and GPT-4.1-mini's from 72.4% to 84.5%. Giving GPT-4.1-mini read-only access to GPT-5's memory lifted it to 96.6%, close to GPT-5's own 98.3%. In other words, a cheaper model can reuse expertise built by a stronger one on related tasks.
+
+The demonstrations cover four settings. Given a crystal structure, the agent used pymatgen to decide that a compound cannot be piezoelectric, including a symmetry exception beyond simple centrosymmetry. Asked to predict systematic differences between two CHGNet machine-learning potentials trained at different DFT levels, it formed a correct hypothesis on its first attempt, on a result not yet published online at test time. In an autonomous solid-state laboratory it learned an undocumented in-house package, worked around a failing stoichiometry function and submitted a synthesis of Li2Fe0.8Ni0.2Cl4. Its fit of impedance data was about 60 times faster than the existing expert code, with R² of 0.991 versus 0.989. The authors checked the generated code before the lab devices were activated. The EIS measurement itself was performed by humans. With human guidance and memory, it later reproduced Li intercalation voltage results for LixCoO2 using four SevenNet potentials.
+
+The authors state the limits plainly. The measured advantages apply to the models and framework versions tested, and may shrink as general-purpose agents improve. The system is still far from autonomous discovery with original insight, and long-horizon workflows need to become more flexible and robust. They point to better human–agent collaboration, stronger memory and data on how scientists actually handle simulation details as next steps. The benchmark was built by the same group, which is worth keeping in mind when reading the comparisons.
