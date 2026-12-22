@@ -5,13 +5,14 @@
       "id": "fair-like-for-like-baselines",
       "text": "Compare against baselines and timings under matching conditions: the same data splits, hardware and workflow steps. Referees in both reviews objected to comparisons that favored the new method.",
       "added": "2026-12-04",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "status": "active",
       "evidence": [
         "2026-11-26-simpoly-polymer-mlff-referees",
         "2026-12-04-deepest-os-transition-state-referees",
         "2026-12-12-hotrelax-one-shot-relaxation-referees",
-        "2026-12-21-evidential-ip-uncertainty-referees"
+        "2026-12-21-evidential-ip-uncertainty-referees",
+        "2026-12-22-sevennet-omni-cross-domain-referees"
       ]
     },
     {
@@ -62,6 +63,11 @@
       "date": "2026-12-21",
       "lesson": "fair-like-for-like-baselines",
       "change": "Added the evidential-potential review as further evidence: referees objected to ensemble cost figures and a mis-assigned GMM timing component."
+    },
+    {
+      "date": "2026-12-22",
+      "lesson": "fair-like-for-like-baselines",
+      "change": "Added the SevenNet-Omni dissection as evidence: a referee found the baseline speed comparison unfair to ORB and the authors reran it with the recommended acceleration settings."
     }
   ]
 }
