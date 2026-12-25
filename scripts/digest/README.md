@@ -34,7 +34,8 @@ by AI and published without review; each page says so and links to its source.
   missing or updated recordings. The website plays the release files directly; no
   model or recording service runs on the Mac. The first run backfills older posts.
 - `scripts/digest/digest_audio.py`: prepares the spoken article text from Jekyll's
-  rendered pages, detects changed content, and produces and uploads the recordings.
+  rendered pages (title and article body only, with a pause after the title and around
+  headings; the byline, AI notice, and source box are not read; posts before `KEEP_BEFORE` keep their older recordings), detects changed content, and produces and uploads the recordings.
 - `scripts/digest/fetch_candidates.py`: collects and ranks candidates from arXiv,
   ChemRxiv, and journals (through Crossref, with OpenAlex filling missing abstracts).
   With `--dissection` it ranks papers that have a published referee file instead.

@@ -9,13 +9,25 @@ import re
 import subprocess
 import tempfile
 
-VOICE_VERSION = "kokoro-onnx-0.6.1-v1.1-fp32-af_heart-continuous-v1"
+VOICE_VERSION = "kokoro-onnx-0.6.1-v1.1-fp32-af_heart-continuous-v2"
+# Posts before this date keep the recording they already have, even if the narration style
+# or their text changes. To re-record one, add its name to RERECORD; to redo all, move the date back.
+KEEP_BEFORE = "2026-12-25"
+RERECORD = {"2026-12-24-catpaw-dft-agent-catbench"}
 NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+# Seconds of silence around spoken headings. Bump VOICE_VERSION when changing these.
+PAUSE_AFTER_TITLE, PAUSE_BEFORE_HEADING, PAUSE_AFTER_HEADING = 1.0, 0.8, 0.6
+HEADINGS = {"h2", "h3", "h4"}
+BREAK = "\x1e"  # marks where a heading starts or ends in the collected text
 BLOCK = {"p", "h1", "h2", "h3", "h4", "li", "div", "section", "aside", "tr", "br", "blockquote"}
 
 
 class Narration(HTMLParser):
+    """Collect what is read aloud: the title and the article body only.
+
+    The byline, AI notice, player, and source box stay on the page but are not spoken.
+    """
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = {}
@@ -25,20 +37,20 @@ class Narration(HTMLParser):
     def handle_starttag(self, tag, attrs):
         classes = dict(attrs).get("class", "").split()
         if self.current is None:
-            key = "title" if tag == "h1" else next((name for name in ("digest-note", "digest-body", "digest-source") if name in classes), None)
+            key = "title" if tag == "h1" else next((name for name in ("digest-body",) if name in classes), None)
             if key:
                 self.current, self.depth = key, 1
                 self.parts[key] = []
         else:
             if tag in BLOCK:
-                self.parts[self.current].append("\n")
+                self.parts[self.current].append(BREAK + "#" if tag in HEADINGS else "\n")
             if tag not in VOID:
                 self.depth += 1
 
     def handle_endtag(self, tag):
         if self.current is not None and tag not in VOID:
             if tag in BLOCK:
-                self.parts[self.current].append("\n")
+                self.parts[self.current].append(BREAK if tag in HEADINGS else "\n")
             self.depth -= 1
             if self.depth == 0:
                 self.current = None
@@ -47,17 +59,27 @@ class Narration(HTMLParser):
         if self.current is not None:
             self.parts[self.current].append(data)
 
-    def text(self):
+    def segments(self):
+        """Return [text, seconds of silence after it] pairs, in reading order."""
         if "title" not in self.parts or "digest-body" not in self.parts:
             raise ValueError("Digest page is missing its title or article body")
-        paragraphs = []
-        for key in ("title", "digest-note", "digest-body", "digest-source"):
-            value = "".join(self.parts.get(key, []))
-            value = re.sub(r"[ \t\r\f\v]+", " ", value)
-            value = re.sub(r"\n\s*\n+", "\n\n", value).strip()
-            if value:
-                paragraphs.append(value)
-        return "\n\n".join(paragraphs)
+        result = [[clean("".join(self.parts["title"])), PAUSE_AFTER_TITLE]]
+        for piece in "".join(self.parts["digest-body"]).split(BREAK):
+            heading = piece.startswith("#")
+            text = clean(piece[1:] if heading else piece)
+            if not text:
+                continue
+            if heading and len(result) > 1:
+                result[-1][1] = max(result[-1][1], PAUSE_BEFORE_HEADING)
+            result.append([text, PAUSE_AFTER_HEADING if heading else 0])
+        if len(result) == 1:
+            raise ValueError("Digest page has an empty article body")
+        return result
+
+
+def clean(text):
+    text = re.sub(r"[ \t\r\f\v]+", " ", text)
+    return re.sub(r"\n\s*\n+", "\n\n", text).strip()
 
 
 def run(*args, capture=False):
@@ -84,9 +106,9 @@ def entries(site):
         page = site / url.lstrip("/") / "index.html"
         parser = Narration()
         parser.feed(page.read_text(encoding="utf-8"))
-        text = parser.text()
-        version = hashlib.sha256((VOICE_VERSION + "\n" + text).encode()).hexdigest()
-        yield {"name": name, "tag": "digest-audio-" + name[:7], "text": text, "version": version}
+        segments = parser.segments()
+        version = hashlib.sha256((VOICE_VERSION + "\n" + json.dumps(segments)).encode()).hexdigest()
+        yield {"name": name, "tag": "digest-audio-" + name[:7], "segments": segments, "version": version}
 
 
 def plan(args):
@@ -97,7 +119,9 @@ def plan(args):
         if tag not in releases:
             releases[tag] = release_assets(repo, tag)
         assets = releases[tag]
-        if assets is None or assets.get(article["name"] + ".mp3") != article["version"]:
+        mp3 = article["name"] + ".mp3"
+        keep = article["name"][:10] < KEEP_BEFORE and article["name"] not in RERECORD
+        if assets is None or mp3 not in assets or (not keep and assets[mp3] != article["version"]):
             pending.append(article)
     # GitHub's matrix limit is 256; the next scheduled run handles any remainder.
     pending = pending[:200]
@@ -112,6 +136,19 @@ def plan(args):
     print(f"{len(pending)} recordings need to be generated.", flush=True)
 
 
+def narrate(voice, segments):
+    """Speak each segment on its own and join them with real silence."""
+    import numpy as np
+
+    pieces = []
+    for text, pause in segments:
+        samples, sample_rate = voice.create(text, voice="af_heart", lang="en-us", continuous=True)
+        if not len(samples):
+            raise RuntimeError("The voice engine returned empty audio")
+        pieces += [samples, np.zeros(round(pause * sample_rate), dtype=samples.dtype)]
+    return np.concatenate(pieces), sample_rate
+
+
 def record(args):
     # Models and audio exist only in the GitHub Actions runner's temporary directory.
     from kokoro_onnx import Kokoro
@@ -122,9 +159,7 @@ def record(args):
     model = Path(args.model_dir)
     voice = Kokoro(str(model / "kokoro-v1.0.onnx"), str(model / "voices-v1.0.bin"))
     print(f"Generating {article['name']}", flush=True)
-    samples, sample_rate = voice.create(article["text"], voice="af_heart", lang="en-us", continuous=True)
-    if not len(samples):
-        raise RuntimeError("The voice engine returned empty audio")
+    samples, sample_rate = narrate(voice, article["segments"])
     with tempfile.TemporaryDirectory() as directory:
         wav = Path(directory) / "recording.wav"
         mp3 = Path(directory) / (article["name"] + ".mp3")
