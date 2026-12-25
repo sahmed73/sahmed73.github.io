@@ -4,12 +4,16 @@ title: Research digest
 nav_title: Digest
 permalink: /digest/
 description: Daily AI-written summaries of papers close to my research, a paper dissected with its referee reports, and a weekly summary on Sundays.
+image:
+  path: /assets/social/digest.png
+  width: 1200
+  height: 630
 ---
 
 Short pieces on papers close to my research, written by an AI agent. Monday to Saturday it scans recent journal articles and preprints and posts up to three pieces:
 
-- **Paper of the day.** A two-minute summary of a recent paper on machine learning for chemistry and materials.
-- **Agentic research.** A two-minute summary of a recent paper or tool on AI that automates research in chemistry and materials.
+- **Paper of the day.** A five-minute summary of a recent paper on machine learning for chemistry and materials.
+- **Agentic research.** A three-minute summary of a recent paper or tool on AI that automates research in chemistry and materials.
 - **Paper dissection.** A five-minute look at one published computational-chemistry paper, usually on machine-learning interatomic potentials, read together with its published referee reports: what it claims, what the referees challenged, and how the authors answered. Recurring lessons go in the [referee playbook]({{ '/digest/playbook/' | relative_url }}).
 
 On Sundays it posts only a **weekly summary** of the week's pieces.

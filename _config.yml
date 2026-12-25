@@ -33,9 +33,15 @@ collections:
 defaults:
   - scope:
       path: ""
+      type: posts
+    values:
+      image: /assets/social/blog.png
+  - scope:
+      path: ""
       type: digest
     values:
       layout: digest
+      image: /assets/social/digest.png
       author: Written by AI
       reading_time: 2
 

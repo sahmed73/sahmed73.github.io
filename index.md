@@ -2,7 +2,11 @@
 layout: default
 title: Shihab Ahmed
 description: Shihab Ahmed works on machine learning for chemistry and materials science and computational tribology, combining molecular design, chemical data, and reactive simulations.
-image: /assets/profile.jpg
+image:
+  path: /assets/social/home.png
+  width: 1200
+  height: 630
+  alt: Shihab Ahmed, machine learning for chemistry and materials science
 redirect_from: /about/
 ---
 
@@ -13,9 +17,7 @@ redirect_from: /about/
     <p class="research-focus">Machine learning for chemistry &amp; materials science<br>Computational tribology</p>
     <p>PhD Candidate, Mechanical Engineering<br>University of California, Merced</p>
     <p class="links">
-      <a href="mailto:{{ site.email }}">Email</a>
-      {%- if site.cv != "" %} · <a href="{{ site.cv | relative_url }}">CV (PDF)</a>{% endif %}
-      · <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
       · <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
       {%- if site.x_username %} · <a href="https://x.com/{{ site.x_username }}">X</a>{% endif %}
     </p>
@@ -27,11 +29,25 @@ redirect_from: /about/
   </div>
 </div>
 
-I use generative AI, molecular simulation, and interpretable machine learning to design better lubricant molecules. My main project couples a graph diffusion model with reactive molecular dynamics and neural networks to discover new phenolic antioxidants and explain what makes them work. I also fine-tune machine-learned interatomic potentials to study how lubricant additives interact, use DFT to probe the energetics of antioxidant reactions, and build LLM pipelines that mine the chemical literature.
+<p class="lead">I design molecules that help lubricants, and the machines they protect, last longer.</p>
 
-I am a PhD candidate in the [Martini Research Group](https://faculty.ucmerced.edu/amartini/) at UC Merced, working with the Austrian Competence Center for Tribology (AC2T) and Chevron Oronite.
+<p class="actions">
+  <a class="button primary" href="{{ '/research/' | relative_url }}">See my research</a>
+  {%- if site.cv != "" %}
+  <a class="button" href="{{ site.cv | relative_url }}">Download CV</a>
+  {%- endif %}
+  <a class="button" href="mailto:{{ site.email }}">Email me</a>
+</p>
 
-<p class="availability"><strong>Seeking Summer 2027 internships</strong> in ML for chemistry, materials, and molecular discovery. <a href="mailto:{{ site.email }}">Get in touch</a>.</p>
+My main project couples a graph diffusion model with reactive molecular dynamics and neural networks to discover new phenolic antioxidants and explain what makes them work. I also fine-tune machine-learned interatomic potentials to study how lubricant additives interact, use DFT to probe the energetics of antioxidant reactions, and build LLM pipelines that mine the chemical literature.
+
+I work in the [Martini Research Group](https://faculty.ucmerced.edu/amartini/) at UC Merced, with the Austrian Competence Center for Tribology (AC2T) and Chevron Oronite.
+
+<figure class="spin" id="spin" data-molecule="{{ '/assets/projects/adpa-dioctyl.mol' | relative_url }}" hidden>
+  <a href="{{ '/molecule-viewer/?example=adpa-dioctyl' | relative_url }}" aria-label="Open this molecule in the 3D viewer"><canvas id="spin-canvas" role="img" aria-label="Rotating 3D model of dioctyldiphenylamine, a lubricant antioxidant"></canvas></a>
+  <figcaption><span>Dioctyldiphenylamine, an antioxidant used in lubricants. <a href="{{ '/molecule-viewer/?example=adpa-dioctyl' | relative_url }}">Explore it in 3D</a></span> <button type="button" id="spin-toggle">Pause</button></figcaption>
+</figure>
+<script src="{{ '/assets/spin-molecule.js' | relative_url }}" defer></script>
 
 ## Selected projects
 
@@ -90,10 +106,33 @@ I am a PhD candidate in the [Martini Research Group](https://faculty.ucmerced.ed
 ## News
 
 <ul class="news">
-{%- for item in site.data.news %}
+{%- for item in site.data.news limit:4 %}
   <li><span class="date">{{ item.date }}</span><span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
 {%- endfor %}
 </ul>
+{%- if site.data.news.size > 4 %}
+<details class="older-news">
+<summary>Older news</summary>
+<ul class="news">
+{%- for item in site.data.news offset:4 %}
+  <li><span class="date">{{ item.date }}</span><span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+{%- endfor %}
+</ul>
+</details>
+{%- endif %}
+
+## Latest from the research digest
+
+Summaries of new papers close to my research, written by an AI agent and published without human review.
+
+{% assign digest_posts = site.digest | sort: "date" | reverse -%}
+<ul class="posts">
+{%- for doc in digest_posts limit:3 %}
+  <li><span class="date">{{ doc.date | date: "%b %-d" }}</span><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>
+{%- endfor %}
+</ul>
+
+<p><a href="{{ '/digest/' | relative_url }}">All digest posts</a></p>
 
 ## Blog
 

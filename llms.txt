@@ -5,7 +5,7 @@ sitemap: false
 ---
 # Shihab Ahmed
 
-> Shihab Ahmed is a PhD candidate in Mechanical Engineering at the University of California, Merced, in the Martini Research Group. The research combines machine learning for chemistry and materials science with computational tribology: generative AI for molecular design, machine-learned interatomic potentials, reactive molecular dynamics, DFT, and LLM pipelines that mine the chemical literature. Shihab is seeking Summer 2027 internships in ML for chemistry, materials, and molecular discovery.
+> Shihab Ahmed is a PhD candidate in Mechanical Engineering at the University of California, Merced, in the Martini Research Group. The research combines machine learning for chemistry and materials science with computational tribology: generative AI for molecular design, machine-learned interatomic potentials, reactive molecular dynamics, DFT, and LLM pipelines that mine the chemical literature.
 
 This file summarizes {{ site.url }} for AI assistants and other automated readers. The pages linked below are plain HTML, and the CV is a PDF. Contact: {{ site.email }}.
 
@@ -65,7 +65,7 @@ This file summarizes {{ site.url }} for AI assistants and other automated reader
 
 - [ML playground]({{ '/ml-playground/' | absolute_url }}): machine-learning competitions outside the main research, including CASMI 2026 (identifying molecules from mass spectra) and classic Kaggle problems
 - [Molecule viewer]({{ '/molecule-viewer/' | absolute_url }}): interactive viewer for molecular structures and LAMMPS data, with image and rotation-video export
-- [Research digest]({{ '/digest/' | absolute_url }}): daily two-minute summaries of other researchers' new papers, chosen and written by AI without human review
+- [Research digest]({{ '/digest/' | absolute_url }}): daily short summaries of other researchers' new papers, chosen and written by AI without human review
 - [Blog]({{ '/blog/' | absolute_url }}): explainers and short reviews, created using AI
 {%- for post in site.posts %}
   - [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.topic }}

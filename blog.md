@@ -3,6 +3,10 @@ layout: page
 title: Blog
 permalink: /blog/
 description: Short reviews and project notes by Shihab Ahmed on molecular simulation and machine learning in tribology.
+image:
+  path: /assets/social/blog.png
+  width: 1200
+  height: 630
 ---
 
 Short reviews and project notes on topics close to my research, with references. Written for researchers and engineers coming from neighboring fields.

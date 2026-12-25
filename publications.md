@@ -3,6 +3,10 @@ layout: page
 title: Publications
 permalink: /publications/
 description: Publications and conference presentations by Shihab Ahmed on reactive molecular dynamics, lubricant antioxidants, and molecular simulation at UC Merced.
+image:
+  path: /assets/social/publications.png
+  width: 1200
+  height: 630
 ---
 
 {% if site.google_scholar != "" %}Also on [Google Scholar]({{ site.google_scholar }}) and [ORCID](https://orcid.org/{{ site.orcid }}).{% else %}Also on [ORCID](https://orcid.org/{{ site.orcid }}).{% endif %}

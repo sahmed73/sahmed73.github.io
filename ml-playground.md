@@ -4,6 +4,10 @@ title: ML playground
 nav_title: Playground
 permalink: /ml-playground/
 description: "Machine-learning challenges I take on beyond my research: identifying molecules from mass spectra (CASMI 2026), cats versus dogs, flu-shot prediction, and handwritten digits."
+image:
+  path: /assets/social/playground.png
+  width: 1200
+  height: 630
 ---
 
 A place for the fun side of learning machine learning: small experiments, familiar datasets, and competition problems outside my research. They let me explore chemistry, computer vision, tabular data, and model evaluation.

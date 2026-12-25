@@ -13,6 +13,7 @@
   --code-bg: #ebf0e9;
 }
 * { box-sizing: border-box; }
+html { scroll-padding-top: 88px; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: "Source Serif 4", Georgia, serif; font-size: 18px; line-height: 1.6; }
 a { color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 a:hover { text-decoration-color: currentColor; }
@@ -27,14 +28,14 @@ ul, ol { padding-left: 1.4em; }
 li { margin-bottom: .35em; }
 pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8em; }
 .wrapper { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-.skip-link { position: absolute; left: 12px; top: -100px; background: var(--text); color: var(--bg); padding: 8px 14px; }
+.skip-link { position: absolute; z-index: 11; left: 12px; top: -100px; background: var(--text); color: var(--bg); padding: 8px 14px; }
 .skip-link:focus { top: 8px; }
 
-/* Header and footer */
-.site-header { border-bottom: 1px solid var(--rule); }
+/* Header and footer. The header stays pinned while the page scrolls. */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .header-inner { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; padding: 18px 20px; }
 .site-title { color: var(--text); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .95rem; }
 .site-nav a { color: var(--muted); text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--text); text-decoration: underline; text-decoration-color: currentColor; }
 .page-content { padding: 40px 0 0; }
@@ -51,7 +52,18 @@ pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-si
 .intro .links { margin-top: .6em; }
 .intro .research-focus { color: var(--link); font-size: 1.1em; font-weight: 600; line-height: 1.35; margin-bottom: .6em; }
 .intro .research-profiles { font-size: .85em; }
-.availability { border-left: 3px solid var(--link); padding-left: 16px; }
+.lead { font-size: 1.45rem; font-weight: 600; line-height: 1.35; margin-bottom: .8em; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 1.6em; }
+.button { padding: 7px 18px; border: 1px solid var(--link); border-radius: 6px; text-decoration: none; }
+.button:hover { background: var(--code-bg); }
+.button.primary { background: var(--link); color: #fff; }
+.button.primary:hover { background: #143d70; }
+.spin { margin: 1.8em 0 0; }
+.spin canvas { display: block; width: 100%; height: 240px; }
+.spin figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--muted); font-size: .85em; }
+.spin button { font: inherit; padding: 2px 12px; border: 1px solid var(--rule); background: var(--card); color: var(--text); border-radius: 4px; cursor: pointer; }
+.older-news summary { cursor: pointer; color: var(--link); }
+.older-news .news { margin-top: .8em; }
 .featured-projects { display: grid; gap: 14px; margin-bottom: 1.5em; }
 .featured-project { padding: 20px 22px; background: var(--card); border: 1px solid var(--card-line); border-radius: 6px; }
 .featured-project.with-figure { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px 24px; align-items: center; }
@@ -210,6 +222,17 @@ pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-si
 .stats td.key { overflow-wrap: anywhere; }
 .stats-daily { margin: 1.8em 0 1em; }
 .stats-daily summary { cursor: pointer; font-weight: 600; }
+
+@media (max-width: 760px) {
+  /* On narrow screens the name scrolls away and the menu stays pinned as one swipeable row. */
+  html { scroll-padding-top: 64px; }
+  .site-header { top: -44px; }
+  .header-inner { display: block; padding: 0 20px; }
+  .site-title { display: block; height: 44px; line-height: 1.6; padding-top: 12px; }
+  .site-nav { flex-wrap: nowrap; gap: 0 18px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { flex-shrink: 0; padding: 10px 0; }
+}
 
 @media (max-width: 600px) {
   .stats-tables { grid-template-columns: 1fr; }

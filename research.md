@@ -3,6 +3,10 @@ layout: page
 title: Research
 permalink: /research/
 description: Generative AI, reactive molecular dynamics, and interpretable machine learning for discovering lubricant antioxidants, plus machine-learned interatomic potentials for additive interactions and LLM-based chemical literature mining.
+image:
+  path: /assets/social/research.png
+  width: 1200
+  height: 630
 ---
 
 My research brings together machine learning, chemical data, and molecular simulation for chemistry and materials science. Within computational tribology, I focus on lubricant oxidation and additive design: generating new molecules, testing them in simulation, and finding out which molecular features make them work.
