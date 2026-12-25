@@ -43,11 +43,11 @@ My main project couples a graph diffusion model with reactive molecular dynamics
 
 I work in the [Martini Research Group](https://faculty.ucmerced.edu/amartini/) at UC Merced, with the Austrian Competence Center for Tribology (AC2T) and Chevron Oronite.
 
-<figure class="spin" id="spin" data-molecule="{{ '/assets/projects/adpa-dioctyl.mol' | relative_url }}" hidden>
-  <a href="{{ '/molecule-viewer/?example=adpa-dioctyl' | relative_url }}" aria-label="Open this molecule in the 3D viewer"><canvas id="spin-canvas" role="img" aria-label="Rotating 3D model of dioctyldiphenylamine, a lubricant antioxidant"></canvas></a>
-  <figcaption><span>Dioctyldiphenylamine, an antioxidant used in lubricants. <a href="{{ '/molecule-viewer/?example=adpa-dioctyl' | relative_url }}">Explore it in 3D</a></span> <button type="button" id="spin-toggle">Pause</button></figcaption>
+<figure class="reaction">
+  <video id="reaction-video" src="{{ '/assets/projects/hydrogen-transfer.mp4' | relative_url }}" poster="{{ '/assets/projects/hydrogen-transfer.jpg' | relative_url }}" width="1120" height="630" muted loop playsinline preload="metadata" aria-label="Molecular dynamics movie: a hydrogen atom moves from the antioxidant BHT to a base-oil radical."></video>
+  <figcaption><span>From my simulations: the antioxidant BHT (cyan) hands a hydrogen atom (orange) to an oil radical (blue), stopping it from reacting further.</span> <button type="button" id="reaction-toggle">Play</button></figcaption>
 </figure>
-<script src="{{ '/assets/spin-molecule.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/reaction-video.js' | relative_url }}" defer></script>
 
 ## Selected projects
 
