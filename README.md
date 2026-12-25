@@ -119,7 +119,10 @@ stays outside the repository.
 
 ## Private stats dashboard
 
-https://sahmed73.github.io/stats/ is a password-protected, live version of the
+Visitor counts are in GoatCounter (https://shihabahmed.goatcounter.com, private login);
+`assets/analytics.js` loads it and Cloudflare Web Analytics on every page, including the molecule viewer.
+
+https://shihabahmed.com/stats/ is a password-protected, live version of the
 visit summary. The page is public but shows only a password box; after the
 password is entered it loads numbers from the Cloudflare Worker in
 `workers/site-stats/`, which checks the password and holds the API token. The

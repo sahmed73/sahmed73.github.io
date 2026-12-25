@@ -32,11 +32,11 @@ redirect_from: /about/
 <p class="lead">I design molecules that help lubricants, and the machines they protect, last longer.</p>
 
 <p class="actions">
-  <a class="button primary" href="{{ '/research/' | relative_url }}">See my research</a>
+  <a data-goatcounter-click="see-research" class="button primary" href="{{ '/research/' | relative_url }}">See my research</a>
   {%- if site.cv != "" %}
-  <a class="button" href="{{ site.cv | relative_url }}">Download CV</a>
+  <a data-goatcounter-click="cv-download" class="button" href="{{ site.cv | relative_url }}">Download CV</a>
   {%- endif %}
-  <a class="button" href="mailto:{{ site.email }}">Email me</a>
+  <a data-goatcounter-click="email-me" class="button" href="mailto:{{ site.email }}">Email me</a>
 </p>
 
 My main project couples a graph diffusion model with reactive molecular dynamics and neural networks to discover new phenolic antioxidants and explain what makes them work. I also fine-tune machine-learned interatomic potentials to study how lubricant additives interact, use DFT to probe the energetics of antioxidant reactions, and build LLM pipelines that mine the chemical literature.

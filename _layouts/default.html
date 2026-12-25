@@ -17,18 +17,7 @@
     {%- include footer.html -%}
 
     {%- unless page.no_analytics %}
-    <!-- Cloudflare Web Analytics -->
-    <script>
-      let excludeThisBrowser = false;
-      try { excludeThisBrowser = localStorage.getItem("site-analytics-opt-out") === "1"; } catch (error) {}
-      if (!excludeThisBrowser) {
-        const beacon = document.createElement("script");
-        beacon.type = "module";
-        beacon.src = "https://static.cloudflareinsights.com/beacon.min.js?token=5a2ba45227194962884afd365410bcbb";
-        document.body.append(beacon);
-      }
-    </script>
-    <!-- End Cloudflare Web Analytics -->
+    <script src="{{ '/assets/analytics.js' | relative_url }}" defer></script>
     {%- endunless %}
   </body>
 
