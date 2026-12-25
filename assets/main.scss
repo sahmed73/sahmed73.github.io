@@ -58,9 +58,11 @@ pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-si
 .button:hover { background: var(--code-bg); }
 .button.primary { background: var(--link); color: #fff; }
 .button.primary:hover { background: #143d70; }
-.reaction { margin: 1.8em 0 0; }
-.reaction video { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--card-line); border-radius: 6px; }
-.reaction figcaption { margin-top: .6em; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--muted); font-size: .85em; }
+.reaction { display: flex; align-items: center; justify-content: center; gap: 36px; margin: 1.8em 0 0; }
+/* The movie has a pure white background; multiply turns it into the page color. */
+.reaction video { display: block; width: 320px; height: auto; flex-shrink: 0; mix-blend-mode: multiply; }
+.reaction figcaption { max-width: 300px; color: var(--muted); font-size: .92em; }
+.reaction figcaption span { display: block; margin-bottom: .9em; }
 .reaction button { font: inherit; padding: 2px 12px; border: 1px solid var(--rule); background: var(--card); color: var(--text); border-radius: 4px; cursor: pointer; }
 .older-news summary { cursor: pointer; color: var(--link); }
 .older-news .news { margin-top: .8em; }
@@ -240,6 +242,9 @@ pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-si
   body { font-size: 17px; }
   h1 { font-size: 1.6rem; }
   .page-content { padding-top: 28px; }
+  .reaction { flex-direction: column; gap: 12px; }
+  .reaction video { width: 260px; }
+  .reaction figcaption { max-width: none; }
   .intro { flex-direction: column; align-items: flex-start; gap: 16px; }
   .photo { width: 120px; height: 120px; }
   .capabilities { grid-template-columns: 1fr; gap: 16px; }

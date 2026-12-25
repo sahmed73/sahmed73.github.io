@@ -44,7 +44,7 @@ My main project couples a graph diffusion model with reactive molecular dynamics
 I work in the [Martini Research Group](https://faculty.ucmerced.edu/amartini/) at UC Merced, with the Austrian Competence Center for Tribology (AC2T) and Chevron Oronite.
 
 <figure class="reaction">
-  <video id="reaction-video" src="{{ '/assets/projects/hydrogen-transfer.mp4' | relative_url }}" poster="{{ '/assets/projects/hydrogen-transfer.jpg' | relative_url }}" width="1120" height="630" muted loop playsinline preload="metadata" aria-label="Molecular dynamics movie: a hydrogen atom moves from the antioxidant BHT to a base-oil radical."></video>
+  <video id="reaction-video" src="{{ '/assets/projects/hydrogen-transfer.mp4' | relative_url }}?v=2" poster="{{ '/assets/projects/hydrogen-transfer.jpg' | relative_url }}?v=2" width="676" height="930" muted loop playsinline preload="metadata" aria-label="Molecular dynamics movie: a hydrogen atom moves from the antioxidant BHT to a base-oil radical."></video>
   <figcaption><span>From my simulations: the antioxidant BHT (cyan) hands a hydrogen atom (orange) to an oil radical (blue), stopping it from reacting further.</span> <button type="button" id="reaction-toggle">Play</button></figcaption>
 </figure>
 <script src="{{ '/assets/reaction-video.js' | relative_url }}" defer></script>
