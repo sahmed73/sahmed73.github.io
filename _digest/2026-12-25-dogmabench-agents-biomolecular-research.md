@@ -1,0 +1,24 @@
+---
+title: "DogmaBench: the best coding agent solves 67% of biomolecular research tasks"
+description: "A benchmark of 46 dry-lab tasks built from published wet-lab studies shows that coding skill does not guarantee scientific validity in agents across DNA, RNA and proteins."
+date: 2026-12-25 07:12:08 -0800
+slot: agents
+reading_time: 3
+source_id: "arxiv:2612.40388"
+source_title: "DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma"
+source_authors: "Xiangyu Wen, Ruizhe Chen, Hengrui Gu et al."
+source_venue: "arXiv preprint"
+source_date: 2026-12-24
+source_url: "https://arxiv.org/abs/2612.40388"
+---
+DogmaBench is an open benchmark of 46 long tasks that ask AI agents to do real dry-lab biomolecular research, from raw experimental data to predictive models and candidate designs. The tasks are drawn from published wet-lab studies on DNA, RNA, proteins and their complexes. Across 15 agent configurations from eight organizations, the share of tasks fully solved ranged from 15.2% to 67.4%. The authors conclude that agents already handle routine software work, while the gaps lie in scientific rigor: handling assay confounders, generalizing to unseen data, and respecting physical constraints. The paper is an arXiv preprint.
+
+Each task mirrors a self-contained project from a published study. The agent gets anonymized raw experimental files in a container, domain tools and a short scientific goal, with no recipe for the model, and can work for up to eight hours with CPUs and GPUs. Titles, authors, DOIs and database accessions are removed, and open internet access is allowed so agents can install standard packages. Afterwards an automated audit scans commands and logs for lookups of withheld identifiers, and any such lookup voids the trial. Tasks were packaged with coding agents, then reviewed by several model families and human scientists. Passing thresholds come from numbers in the source papers where they exist.
+
+Grading runs in a separate offline container holding sealed test sets. Agents must save a standalone command-line predictor, which the verifier runs on unseen inputs and on basic consistency checks such as 3D rotations, reverse-complement symmetry for DNA and RNA, and row shuffling. Two metrics result. Pass@1 counts tasks where every check is passed. Scientific Completion is the share of checks passed within each task, averaged over tasks. The 46 tasks split into 10 DNA, 11 RNA, 12 protein and 13 cross-modal tasks, and the checks cover data deconfounding, out-of-distribution generalization, uncertainty calibration, molecular design and 3D modeling.
+
+The top system, Codex with GPT-6.2 Astra, solved 67.4% of tasks (31 of 46) with 85.8% Scientific Completion. Several strong coding models solved under 30%. Format compliance of deliverables stayed near 93% across tiers, and even models below 30% Pass@1 exceeded 70% Scientific Completion. The authors read this as routine engineering being largely solved, with the spread coming from scientific requirements. One model topped the evaluated group on the Terminal-Bench coding suite (68.2%) yet reached only 23.9% on DogmaBench, and rankings on the two benchmarks correlated only moderately. Averaged over models, Pass@1 was highest on DNA (50.0%) and lowest on cross-modal tasks (34.9%), and five tasks were solved by no model. No single agent led every modality, but the union of all 15 solved 41 of the 46 tasks.
+
+The study also looked at how agents work. Mean cost per task ranged from $0.42 to $32.47, and only three models sat on the cost-accuracy frontier. GPT-6.1 Terra kept most of the top model's accuracy at about 15% of its cost ($0.73 against $5.01). Efficient agents alternated short reasoning with small checks on the data, using roughly 66,000 to 70,000 output tokens and 42 to 70 tool calls per task. Agents that reasoned at length without checking the data, or retried shell commands more than 140 times per task, spent more without scoring higher. A context window of 128,000 tokens hurt: for DeepSeek V4.1 Flash, Pass@1 fell to 10.9% and cost rose from $0.32 to $3.79 against a 1-million-token window, because repeated summaries lost details and broke prompt caching.
+
+The authors list limits. Designs outside tested variant pools are graded with calibrated physical or thermodynamic models rather than new wet-lab experiments. Closed-loop tasks are few, which makes closely matched top models hard to separate. The main leaderboard uses single runs, with three-run stability checks on five models only. The lesson for people building research agents is that a working script is not a valid result, so evaluations should test generalization, uncertainty and physical invariances. The tasks, grading scripts and 1,012 trajectories are released publicly.
