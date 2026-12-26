@@ -1,8 +1,9 @@
 ---
 layout: page
 title: Research
+seo_title: "AI and simulation for lubricant design"
 permalink: /research/
-description: Generative AI, reactive molecular dynamics, and interpretable machine learning for discovering lubricant antioxidants, plus machine-learned interatomic potentials for additive interactions and LLM-based chemical literature mining.
+description: "How I use generative AI, reactive molecular dynamics, and machine-learned interatomic potentials to discover and understand lubricant antioxidants."
 image:
   path: /assets/social/research.png
   width: 1200
@@ -43,7 +44,7 @@ Related explainer: [Can generative AI help design better lubricant molecules?]({
 
 **Status.** Ongoing research, started in 2026.
 
-Related explainer: [Machine-learning interatomic potentials, explained from zero]({{ '/perspectives/machine-learning-interatomic-potentials-explained/' | relative_url }})
+Related posts: [Machine-learning interatomic potentials, explained from zero]({{ '/perspectives/machine-learning-interatomic-potentials-explained/' | relative_url }}) · [Machine-learning potentials in tribology]({{ '/perspectives/machine-learning-potentials-tribology/' | relative_url }}) · [Running MACE-OMOL-0 in LAMMPS]({{ '/perspectives/mace-omol-0-lammps-symmetrix/' | relative_url }})
 
 ## Chemical literature mining
 
@@ -66,7 +67,7 @@ Related explainer: [Machine-learning interatomic potentials, explained from zero
 
 A phenolic antioxidant donates a hydrogen atom to a peroxyl radical and becomes a phenoxyl radical itself. How stable that radical is largely decides how well the antioxidant performs. I used REACTER-based reactive molecular dynamics to compare the reverse hydrogen-transfer rates of a large set of single-ring phenoxyl radicals in a polyalphaolefin hydroperoxide environment. Strong hydrogen bonding and steric hindrance around the phenoxyl oxygen lowered the rate, and faster diffusion raised it. I complement these simulations with DFT transition-state searches in Gaussian and ORCA to study the energetics of hydrogen abstraction.
 
-Paper: [ACS Omega, 2026](https://doi.org/10.1021/acsomega.6c00592)
+Paper: [ACS Omega, 2026](https://doi.org/10.1021/acsomega.6c00592) · Related explainer: [Quantum chemistry codes, explained from zero]({{ '/perspectives/quantum-chemistry-codes-explained/' | relative_url }})
 
 ## Reaction pathways from reactive simulations
 

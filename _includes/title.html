@@ -1,0 +1,12 @@
+{%- comment -%}
+  Browser and search-result title. Pages can set seo_title; long post titles and
+  all digest titles go without the site name so search engines do not cut them.
+{%- endcomment -%}
+{%- assign name = page.seo_title | default: page.title | default: site.title -%}
+{%- if page.url == '/' -%}
+<title>{{ site.title | escape }} | {{ site.tagline | escape }}</title>
+{%- elsif page.collection == 'digest' or name.size > 45 -%}
+<title>{{ name | escape_once }}</title>
+{%- else -%}
+<title>{{ name | escape_once }} | {{ site.title | escape }}</title>
+{%- endif -%}

@@ -1,7 +1,8 @@
 ---
 layout: post
 title: "Learning the forces behind friction"
-description: "How machine-learning interatomic potentials bring detailed chemistry into tribology simulations—and what makes their predictions trustworthy."
+seo_title: "Machine-learning potentials for friction and tribology"
+description: "How machine-learning interatomic potentials bring detailed chemistry into tribology simulations, and what makes their predictions trustworthy."
 permalink: /perspectives/machine-learning-potentials-tribology/
 date: 2026-10-03 07:00:00 -0700
 category: Short reviews

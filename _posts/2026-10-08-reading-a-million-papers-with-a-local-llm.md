@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Reading a million papers with a local LLM"
-description: "How I used Llama 3 on university GPUs to screen 1.16 million papers for lubricant antioxidants, and what the context window and the choice of model changed along the way."
+description: "How I used Llama 3 on university GPUs to screen 1.16 million papers for lubricant antioxidants, and what the context window and model choice changed."
 permalink: /perspectives/reading-a-million-papers-with-a-local-llm/
 date: 2026-10-08 00:00:00 -0700
 category: Project notes

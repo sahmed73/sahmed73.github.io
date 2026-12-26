@@ -1,9 +1,10 @@
 ---
 layout: page
 title: ML playground
+seo_title: "Machine-learning challenge projects"
 nav_title: Playground
 permalink: /ml-playground/
-description: "Machine-learning challenges I take on beyond my research: identifying molecules from mass spectra (CASMI 2026), cats versus dogs, flu-shot prediction, and handwritten digits."
+description: "Machine-learning challenges beyond my research: molecules from mass spectra (CASMI 2026), cats versus dogs, flu shots, and handwritten digits."
 image:
   path: /assets/social/playground.png
   width: 1200

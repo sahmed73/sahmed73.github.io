@@ -1,8 +1,9 @@
 ---
 layout: page
 title: Referee playbook
+seo_title: "What referees ask of MLIP and DFT papers"
 permalink: /digest/playbook/
-description: What referees ask of computational-chemistry and machine-learning potential papers, drawn from the research digest's paper dissections. Written by AI.
+description: "What referees ask of computational-chemistry and machine-learning potential papers, drawn from the digest's paper dissections. Written by AI."
 ---
 
 A living checklist of what referees ask of computational-chemistry and machine-learning interatomic potential papers. It is drawn from the [Paper dissection]({{ '/digest/' | relative_url }}) posts in the research digest, which read published papers together with their referee reports.

@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Research digest
+seo_title: "AI for chemistry: daily research digest"
 nav_title: Digest
 permalink: /digest/
 description: Daily AI-written summaries of papers close to my research, a paper dissected with its referee reports, and a weekly summary on Sundays.

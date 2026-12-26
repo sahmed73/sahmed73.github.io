@@ -43,6 +43,9 @@ defaults:
       layout: digest
       image: /assets/social/digest.png
       author: Written by AI
+      # Unreviewed AI summaries stay out of search results; /digest/ itself is indexed.
+      noindex: true
+      sitemap: false
       reading_time: 2
 
 feed:

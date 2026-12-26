@@ -1,7 +1,8 @@
 ---
 layout: post
 title: "Quantum chemistry codes, explained from zero"
-description: "What DFT, functionals, basis sets, pseudopotentials, k-points, smearing, and the rest of a DFT input actually mean, and why Gaussian, ORCA, Quantum ESPRESSO, VASP, and CP2K differ."
+seo_title: "Quantum chemistry codes and DFT inputs explained"
+description: "What DFT, functionals, basis sets, k-points, and smearing mean, and why Gaussian, ORCA, Quantum ESPRESSO, VASP, and CP2K differ."
 permalink: /perspectives/quantum-chemistry-codes-explained/
 date: 2026-10-08 20:00:00 -0700
 category: Explainers

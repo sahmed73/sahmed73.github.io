@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Shihab Ahmed
-description: Shihab Ahmed works on machine learning for chemistry and materials science and computational tribology, combining molecular design, chemical data, and reactive simulations.
+description: "Shihab Ahmed, PhD candidate at UC Merced, designs lubricant molecules with generative AI, machine-learned potentials, and reactive simulations."
 image:
   path: /assets/social/home.png
   width: 1200

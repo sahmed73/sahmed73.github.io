@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Running MACE-OMOL-0 in LAMMPS with Symmetrix"
-description: "Two ways to run the extra-large MACE-OMOL-0 model in LAMMPS through Symmetrix, mine and the maintainer's, compared for speed, memory, accuracy, and stability."
+description: "Two ways to run the extra-large MACE-OMOL-0 model in LAMMPS through Symmetrix, compared for speed, memory, accuracy, and stability."
 permalink: /perspectives/mace-omol-0-lammps-symmetrix/
 date: 2026-12-24 00:00:00 -0800
 category: Project notes

@@ -1,0 +1,35 @@
+{%- comment -%} Structured data for the journal articles in _data/publications.yml. {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+  {%- for pub in site.data.publications %}
+    {
+      "@type": "ScholarlyArticle",
+      "@id": {{ pub.doi | prepend: 'https://doi.org/' | jsonify }},
+      "url": {{ pub.doi | prepend: 'https://doi.org/' | jsonify }},
+      "headline": {{ pub.title | jsonify }},
+      "name": {{ pub.title | jsonify }},
+      "abstract": {{ pub.abstract | jsonify }},
+      "datePublished": {{ pub.year | append: '' | jsonify }},
+      "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": {{ pub.doi | jsonify }}},
+      "pagination": {{ pub.pages | jsonify }},
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": {{ pub.issue | append: '' | jsonify }},
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": {{ pub.volume | append: '' | jsonify }},
+          "isPartOf": {"@type": "Periodical", "name": {{ pub.venue | jsonify }}}
+        }
+      },
+      "author": [
+      {%- for author in pub.authors_full %}
+        {"@type": "Person", "name": {{ author | jsonify }}{% if author == site.author %}, "url": {{ '/' | absolute_url | jsonify }}, "sameAs": {{ site.orcid | prepend: 'https://orcid.org/' | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ]
+}
+</script>

@@ -1,8 +1,9 @@
 ---
 layout: page
 title: Blog
+seo_title: "Blog on molecular simulation and ML"
 permalink: /blog/
-description: Short reviews and project notes by Shihab Ahmed on molecular simulation and machine learning in tribology.
+description: "Explainers, short reviews, and project notes by Shihab Ahmed on molecular simulation, DFT, and machine-learned potentials."
 image:
   path: /assets/social/blog.png
   width: 1200

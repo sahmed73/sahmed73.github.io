@@ -28,7 +28,7 @@ to the repository's publishing branch to update GitHub Pages.
 
 ## Molecule viewer
 
-The [molecule viewer](https://sahmed73.github.io/molecule-viewer/) lives in its own
+The [molecule viewer](https://shihabahmed.com/molecule-viewer/) lives in its own
 repository, [sahmed73/molecule-viewer](https://github.com/sahmed73/molecule-viewer).
 GitHub Pages publishes that repository at `/molecule-viewer/` on this site, so pushing
 to it updates the viewer without any change here. This repository only provides:
@@ -51,6 +51,15 @@ Most updates are edits to data files; the pages render from them.
 - `_data/talks.yml`: talks and posters.
 - `_config.yml`: set `google_scholar` (profile URL) or `cv` (e.g.
   `/assets/Shihab_Ahmed_CV.pdf`) to show those links; leave empty to hide them.
+
+## Search engines
+
+- `description` should stay under 160 characters. `seo_title` (optional) replaces `title`
+  in the browser tab and search results only; `_includes/title.html` builds the title.
+- Single digest posts are `noindex` and left out of the sitemap (defaults in `_config.yml`).
+- `_includes/publications-jsonld.html` describes the journal articles from
+  `_data/publications.yml`; give new articles an `authors_full` list.
+- The viewer has its own sitemap in its repository, listed in `robots.txt`.
 
 ## CV
 

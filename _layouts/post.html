@@ -9,6 +9,7 @@ layout: default
   <p class="ai-note">This article was created using artificial intelligence. Please check the cited sources before relying on it.</p>
   {%- endunless %}
   {{ content }}
+  <p>More about my work: <a href="{{ '/research/' | relative_url }}">research on lubricant molecules</a>.</p>
   {%- assign others = site.posts | where_exp: "post", "post.url != page.url" %}
   {%- if others.size > 0 %}
   <aside class="essay-end" aria-label="More posts">
